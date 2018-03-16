@@ -104,7 +104,7 @@ https://github.com/PASApipeline/PASApipeline/releases[Download] the latest versi
 ## Software Installation Instructions 
 
 
-[[A_psc]]
+<a name='A_psc'></a>
 ### Prerequisite Software Components
 
 
@@ -186,7 +186,7 @@ For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
 
 <a name='A_rcdaap'></a>
-== Running the Alignment Assembly Pipeline ==
+## Running the Alignment Assembly Pipeline 
 
 - As input to the command-line driven PASA pipeline, we need only two (potentially three) input files.
   .  The genome sequence in a multiFasta file (ie.  genome.fasta)
