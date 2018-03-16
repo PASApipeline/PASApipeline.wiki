@@ -168,7 +168,7 @@ After installing each of the software tools above, all that is needed before run
 <a name='A_pwp'></a>
 ### Setting Up the PASA Web Portal (optional, but highly recommended)
 
-The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the <<A_tourWebPortal, Tour of the PASA web portal>> for examples.
+The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the [Tour of the PASA web portal](#A_tourWebPortal) for examples.
 
 The PASA web portal requires a webserver such as Apache ([www.apache.org](http://www.apache.org)), and the [GD](http://search.cpan.org/dist/GD/) PERL module to be installed.
 
@@ -628,7 +628,7 @@ Assembly(2): orient(a-/s-) align: 38331(1427)-38715(1043)>YY....XX<38912(1042)-3
 
 The PASA alignment assemblies can be used to automatically extract protein coding regions to be used for automated transcript-based genome annotation and/or for generating a high quality data set for training ab initio gene predictors (ex. Augustus, SNAP, genemarkHMM, glimmerHMM, etc.).  Our http://transdecoder.sf.net[TransDecoder] software, bundled with PASA, is used to identify likely coding regions.
 
-After running the PASA to assemble all transcript alignments as described <<A_sc, above>>, you can run the following.
+After running the PASA to assemble all transcript alignments as described [above](#A_sc), you can run the following.
 
 Run the following from your PASA working directory. The example below is what I would run in the sample_data/ directory:
 
