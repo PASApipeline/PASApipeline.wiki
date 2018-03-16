@@ -170,12 +170,12 @@ After installing each of the software tools above, all that is needed before run
 
 The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the <<A_tourWebPortal, Tour of the PASA web portal>> for examples.
 
-The PASA web portal requires a webserver such as Apache ([www.apache.org](http://www.apache.org)), and the http://search.cpan.org/dist/GD/[GD] PERL module to be installed.
+The PASA web portal requires a webserver such as Apache ([www.apache.org](http://www.apache.org)), and the [GD](http://search.cpan.org/dist/GD/) PERL module to be installed.
 
 To install the web portal code, recursively copy (cp -r) the $PASAHOME area to the cgi-bin directory of your webserver.  Change permissions on everything so that it is world executable (ie.  % chmod -R 755 ./PASA )
 Now, visit the URL for the status report page for the pasa database you created during the pasa run above.
 
-http://yourServerName/cgi-bin/PASA/cgi-bin/status_report.cgi?db=$mysqldb
+     http://yourServerName/cgi-bin/PASA/cgi-bin/status_report.cgi?db=$mysqldb
 
 This will provide some summary statistics and links to additional web-based utilities for navigating the results from your pasa run.
 
@@ -201,11 +201,11 @@ For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
 Have each of these files in the same 'working' directory.  Then, run the seqclean utility on you transcripts like so:
 
-    % seqclean  transcripts.fasta
+      % seqclean  transcripts.fasta
 
-If you have a database of vector sequences (ie. http://www.ncbi.nlm.nih.gov/VecScreen/UniVec.html[UniVec]), you can screen for vector as part of the cleaning process by running the following instead:
+If you have a database of vector sequences (ie. [UniVec](http://www.ncbi.nlm.nih.gov/VecScreen/UniVec.html)), you can screen for vector as part of the cleaning process by running the following instead:
 
-   % seqclean  transcripts.fasta -v /path/to/your/vectors.fasta
+      % seqclean  transcripts.fasta -v /path/to/your/vectors.fasta
 
 This will generate several output files including transcripts.fasta.cln and transcripts.fasta.clean
 Both of these can be used as inputs to PASA.  
@@ -250,8 +250,8 @@ This executes the following operations, generating the corresponding output file
     * 'alignment.validations.output' :tab-delimited format describing the alignment validation results
 
 - the valid alignments are clustered into piles based on genome alignment position and piles are assembled using the PASA alignment assembler.  Files generated include:
-	* 'sample_mydb_pasa.assemblies.fasta' :the PASA assemblies in FASTA format.
-	* 'sample_mydb_pasa.pasa_assemblies.gff3,.gtf,.bed' :the PASA assembly structures.
+    * 'sample_mydb_pasa.assemblies.fasta' :the PASA assemblies in FASTA format.
+    * 'sample_mydb_pasa.pasa_assemblies.gff3,.gtf,.bed' :the PASA assembly structures.
     * 'sample_mydb_pasa.pasa_alignment_assembly_building.ascii_illustrations.out' :descriptions of alignment assemblies and how they were constructed from the underlying transcript alignments.
     * 'sample_mydb_pasa.pasa_assemblies_described.txt' :tab-delimited format describing the contents of the PASA assemblies, including the identity of those transcripts that were assembled into the corresponding structure.
 
@@ -265,17 +265,17 @@ The PASA software can update any preexisting set of protein-coding gene annotati
 <a name='A_gapmd'></a>
 ##### Loading your preexisting protein-coding gene annotations
 
-Comparing to and updating existing gene structure annotations requires that we import these annotations into the PASA database, and are able to extract the suggested updates.  PASA utlizes annotation data adapters to achieve this.  GFF3 data adapters are included in the PASA distribution, but you can write your own, and directly tie the PASA pipeline to your own informatics infrastructure (ie. other relational database).   If you'd prefer to not use GFF3 and to write your own data adapters, visit the link:PASA_data_adapters.html[PASA data adapter cookbook]. 
+Comparing to and updating existing gene structure annotations requires that we import these annotations into the PASA database, and are able to extract the suggested updates.  PASA utlizes annotation data adapters to achieve this.  GFF3 data adapters are included in the PASA distribution, but you can write your own, and directly tie the PASA pipeline to your own informatics infrastructure (ie. other relational database).   If you'd prefer to not use GFF3 and to write your own data adapters, visit the [PASA data adapter cookbook](PASA_data_adapters). 
 
 A sample gff3-formatted annotation file is provided in our sample_data directory as *orig_annotations_sample.gff3* and can be loaded like so:
 
-    % ../scripts/Load_Current_Gene_Annotations.dbi \
-        -c alignAssembly.config -g genome_sample.fasta \
-        -P orig_annotations_sample.gff3
+     % ../scripts/Load_Current_Gene_Annotations.dbi \
+         -c alignAssembly.config -g genome_sample.fasta \
+         -P orig_annotations_sample.gff3
 
 Before loading your own GFF3-formatted annotation files, be sure to check them for PASA compatibility like so:
 
-    % ../misc_utilities/pasa_gff3_validator.pl orig_annotations_sample.gff3
+     % ../misc_utilities/pasa_gff3_validator.pl orig_annotations_sample.gff3
 
 The above gff3-validator will report any entries in your gff3 file that it does not recognize, understand, or otherwise parse properly.  It's not a general purpose gff3-validator since it cares only about your protein-coding genes.  (note that you should only feed protein-coding genes to PASA using the loader above).
 
@@ -286,10 +286,10 @@ Now that the original annotations are loaded, we can perform a comparison of the
 
 I've copied the ../pasa_conf/pasa.annotationCompare.Template.txt file to our working directory as 'annotCompare.config'. Then, I replaced the MYSQLDB=<__MYSQLDB__> line with MYSQLDB='sample_mydb_pasa' as before with the alignAssembly.config file.  Notice this config file contains numerous parameters that can be modified to tune the process to any genome of interest.  We'll leave these values untouched for now, relying on the defaults used by PASA, and we'll revisit parameterization later.  For most purposes, the defaults are well suited.  Run the annotation comparison like so:
 
-     % ../scripts/Launch_PASA_pipeline.pl \
-           -c annotCompare.config -A \
-           -g genome_sample.fasta \
-           -t all_transcripts.fasta.clean
+      % ../scripts/Launch_PASA_pipeline.pl \
+            -c annotCompare.config -A \
+            -g genome_sample.fasta \
+            -t all_transcripts.fasta.clean
 
 Once the annotation comparison is complete, PASA will output a new GFF3 file that contains the PASA-updated version of the genome annotation, including those gene models successfully updated by PASA, and those that remained untouched.  This file will be named '$\{mysql_db}.gene_structures_post_PASA_updates.$pid.gff3', where $pid is the process ID for this annotation comparison computation.
 
