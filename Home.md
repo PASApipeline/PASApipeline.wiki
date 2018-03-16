@@ -54,11 +54,11 @@ Functions of PASA include:
 PASA is composed of a pipeline of utilities that perform the following ordered set of tasks:
 
 - cleaning the transcripts
-          * The seqclean utility, developed by the TIGR Gene Index group, is used to identify evidence of polyadenylation and strip the poly-A, trim vector, and discard low quality sequences.
+   * The seqclean utility, developed by the TIGR Gene Index group, is used to identify evidence of polyadenylation and strip the poly-A, trim vector, and discard low quality sequences.
 - mapping and aligning transcripts to the genome
-         * GMAP and/or BLAT is used to map and align the transcripts to the genome.
+   * GMAP and/or BLAT is used to map and align the transcripts to the genome.
 - Validate nearly perfect alignments
-         * PASA utilizes only near perfect alignments.  These alignments are required to align with a specified percent identity (typically 95%) along a specified percent of the transcript length (typically 90%).  Each alignment is required to have consensus splice sites at all inferred intron boundaries, including (GT/GC donor with an AG acceptor, or the AT-AC U12-type dinucleotide pairs).
+   * PASA utilizes only near perfect alignments.  These alignments are required to align with a specified percent identity (typically 95%) along a specified percent of the transcript length (typically 90%).  Each alignment is required to have consensus splice sites at all inferred intron boundaries, including (GT/GC donor with an AG acceptor, or the AT-AC U12-type dinucleotide pairs).
 - Maximal assembly of spliced alignments
   * The valid transcript alignments are clustered based on genome mapping location and assembled into gene structures that include the maximal number of compatible transcript alignments.  Compatible alignments are those that have identical gene structures in their region of overlap.  The products are termed PASA maximal alignment assemblies.  Those assemblies that contain at least one full-length cDNA are termed FL-assemblies; the rest are non-FL-assembles.  
 - Grouping alternatively spliced isoforms
@@ -136,7 +136,7 @@ Move the PASA distribution to a location on your filesystem that we can call PAS
 
 Build the components of PASA that require compilation by running:
 
-   make
+    % make
 
 in the $PASAHOME directory.  This will build the utilities: pasa, slclust, cdbyank, and cdbfasta, and place them in the $PASAHOME/bin directory.
 
@@ -191,9 +191,9 @@ For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 ## Running the Alignment Assembly Pipeline 
 
 - As input to the command-line driven PASA pipeline, we need only two (potentially three) input files.
-  .  The genome sequence in a multiFasta file (ie.  genome.fasta)
-  .  The transcript sequences in a multiFasta file (ie. transcripts.fasta)
-  .  Optional: a file containing the list of accessions corresponding to full-length cDNAs (ie. FL_accs.txt)
+  *  The genome sequence in a multiFasta file (ie.  genome.fasta)
+  *  The transcript sequences in a multiFasta file (ie. transcripts.fasta)
+  *  Optional: a file containing the list of accessions corresponding to full-length cDNAs (ie. FL_accs.txt)
 
 
 <a name='A_sa'></a>
@@ -233,8 +233,12 @@ The following steps, you must execute in order to demonstrate the software. (The
 
 - Run the PASA alignment assembly pipeline like so:
 
-    % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta \
-     -t all_transcripts.fasta.clean -T -u all_transcripts.fasta -f FL_accs.txt --ALIGNERS blat,gmap --CPU 2
+```
+     % ../scripts/Launch_PASA_pipeline.pl \
+           -c alignAssembly.config -C -R -g genome_sample.fasta \
+           -t all_transcripts.fasta.clean -T -u all_transcripts.fasta \
+           -f FL_accs.txt --ALIGNERS blat,gmap --CPU 2
+```
 
 >The '--ALIGNERS' can take values 'gmap', 'blat', or 'gmap,blat', in which case both aligners will be executed in parallel.  The CPU setting determines the number of threads to be used for each process. This is passed on to GMAP to indicate the thread count. In the case of BLAT, the transcript database is split into CPU number of partitions and each partition is searched separately and in parallel using BLAT.  Also, note that if 'gmap,blat' is specified, then you may have up to 2*CPU number of processes running simultaneously.
 
@@ -265,11 +269,13 @@ Comparing to and updating existing gene structure annotations requires that we i
 
 A sample gff3-formatted annotation file is provided in our sample_data directory as *orig_annotations_sample.gff3* and can be loaded like so:
 
-   % ../scripts/Load_Current_Gene_Annotations.dbi -c alignAssembly.config -g genome_sample.fasta -P orig_annotations_sample.gff3
+    % ../scripts/Load_Current_Gene_Annotations.dbi \
+        -c alignAssembly.config -g genome_sample.fasta \
+        -P orig_annotations_sample.gff3
 
 Before loading your own GFF3-formatted annotation files, be sure to check them for PASA compatibility like so:
 
-  % ../misc_utilities/pasa_gff3_validator.pl orig_annotations_sample.gff3
+    % ../misc_utilities/pasa_gff3_validator.pl orig_annotations_sample.gff3
 
 The above gff3-validator will report any entries in your gff3 file that it does not recognize, understand, or otherwise parse properly.  It's not a general purpose gff3-validator since it cares only about your protein-coding genes.  (note that you should only feed protein-coding genes to PASA using the loader above).
 
@@ -280,7 +286,10 @@ Now that the original annotations are loaded, we can perform a comparison of the
 
 I've copied the ../pasa_conf/pasa.annotationCompare.Template.txt file to our working directory as 'annotCompare.config'. Then, I replaced the MYSQLDB=<__MYSQLDB__> line with MYSQLDB='sample_mydb_pasa' as before with the alignAssembly.config file.  Notice this config file contains numerous parameters that can be modified to tune the process to any genome of interest.  We'll leave these values untouched for now, relying on the defaults used by PASA, and we'll revisit parameterization later.  For most purposes, the defaults are well suited.  Run the annotation comparison like so:
 
-  % ../scripts/Launch_PASA_pipeline.pl -c annotCompare.config -A -g genome_sample.fasta -t all_transcripts.fasta.clean
+     % ../scripts/Launch_PASA_pipeline.pl \
+           -c annotCompare.config -A \
+           -g genome_sample.fasta \
+           -t all_transcripts.fasta.clean
 
 Once the annotation comparison is complete, PASA will output a new GFF3 file that contains the PASA-updated version of the genome annotation, including those gene models successfully updated by PASA, and those that remained untouched.  This file will be named '$\{mysql_db}.gene_structures_post_PASA_updates.$pid.gff3', where $pid is the process ID for this annotation comparison computation.
 
@@ -300,28 +309,48 @@ The procedure for leveraging RNA-Seq in the PASA pipeline is very straightforwar
 
 In the case of *strand-specific RNA-Seq*, run PASA with the Trinity transcript assemblies as input, including the '--transcribed_is_aligned_orient' parameter, to indicate that the Trinity transcripts were directionally assembled:
 
-  % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta --ALIGNERS blat,gmap\
-     -t Trinity.fasta --transcribed_is_aligned_orient
+     % ../scripts/Launch_PASA_pipeline.pl \
+           -c alignAssembly.config \
+           -C \
+           -R -g genome_sample.fasta \
+           --ALIGNERS blat,gmap\
+           -t Trinity.fasta \
+           --transcribed_is_aligned_orient
 
 The above will cluster and assemble alignments with minimal overlap.  If  your gene density is high and you expect transcripts from neighboring genes to often overlap in their UTR regions,  you can perform more stringent clustering of alignments like so:
 
-      % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta --ALIGNERS blat,gmap\
-     -t Trinity.fasta --transcribed_is_aligned_orient \
-     --stringent_alignment_overlap 30.0 
+      % ../scripts/Launch_PASA_pipeline.pl \
+          -c alignAssembly.config \
+          -C -R \
+          -g genome_sample.fasta \
+          --ALIGNERS blat,gmap\
+          -t Trinity.fasta \
+          --transcribed_is_aligned_orient \
+          --stringent_alignment_overlap 30.0 
 
 Also, as an alternative, If you have existing gene structure annotations that are reasonably accurate, you can cluster Trinity assemblies by locus (annotation-informed clustering) and further augment full-length transcript reconstruction from overlapping inchworm assemblies like so, with the alternative run command:
 
-   % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta --ALIGNERS blat,gmap\
-     -t Trinity.fasta --transcribed_is_aligned_orient \
-     -L --annots_gff3 coding_gene_annotations.gff3 \
-     --gene_overlap 50.0 
+      % ../scripts/Launch_PASA_pipeline.pl \
+          -c alignAssembly.config \
+          -C -R \
+          -g genome_sample.fasta \
+          --ALIGNERS blat,gmap\
+          -t Trinity.fasta \
+          --transcribed_is_aligned_orient \
+          -L --annots_gff3 coding_gene_annotations.gff3 \
+          --gene_overlap 50.0 
 
 
 #### Non-Strand-specific RNA-Seq
 
 In the case of non-strand-specific RNA-Seq, simply exclude the '--transcribed_is_aligned_orient' parameter and run like so:
 
-   % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta -t Trinity.fasta --ALIGNERS blat,gmap
+      % ../scripts/Launch_PASA_pipeline.pl \
+          -c alignAssembly.config \
+          -C -R \
+          -g genome_sample.fasta \
+          -t Trinity.fasta \
+          --ALIGNERS blat,gmap
 
 
 <a name='A_ComprehensiveTranscriptome'></a>
@@ -354,7 +383,11 @@ After generating the inputs according to their separate procedures linked above,
 
 4.   After completing the PASA alignment assembly, generate the comprehensive transcriptome database via:
 
-      $PASA_HOME/PASA/scripts/build_comprehensive_transcriptome.dbi -c alignAssembly.config -t transcripts.fasta --min_per_ID 95 --min_per_aligned 30
+       %  $PASA_HOME/PASA/scripts/build_comprehensive_transcriptome.dbi \
+           -c alignAssembly.config \
+           -t transcripts.fasta \
+           --min_per_ID 95 \
+           --min_per_aligned 30
 
 This examines the Trinity de novo assemblies (specified by the --TDN parameter in the PASA run).  The following groupings are performed:
 
@@ -362,6 +395,7 @@ a.  Those TDN accessions mapping at above the '--min_per_ID' and '-min_per_align
 
 The resulting data files should include:
 
+```
   compreh_init_build/compreh_init_build.fasta                :the transcript sequences
   compreh_init_build/compreh_init_build.geneToTrans_mapping  :the gene/transcript mapping file (for use with RSEM, Trinotate, other tools)
 
@@ -369,16 +403,17 @@ The resulting data files should include:
   compreh_init_build/compreh_init_build.gff3                 :transcript structures in gff3 format
 
   compreh_init_build/compreh_init_build.details              :classifications of transcripts according to genome mapping status.
-
+```
 
 The classifications include:
 
+```
   pasa  : PASA alignment assembly
   InvalidQualityAlignment_YES_PASAmap : invalid alignment that maps at percent identity and alignment length requirement, and overlaps a PASA exon
   InvalidQualityAlignment_NO_PASAmap : same as above, but doesn't map to a PASA exon
   PoorAlignment_TreatUnmapped : invalid alignment that does not meet percent identity and length requirements (potentially missing from genome)
   TDN_noMap : no alignment to the genome reported (missing from the genome).
-
+```
 
 <a name='A_tourWebPortal'></a>
 ## Tour of the PASA web portal
