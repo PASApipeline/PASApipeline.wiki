@@ -37,12 +37,14 @@ Functions of PASA include:
 
 - model complete and partial gene structures based on assembled spliced alignments.
 - automatically incorporate gene structures based on transcript alignments into existing gene structure annotations, thereby maintaining annotations consistent with experimental evidence.  Annotation updates include
-               * annotating untranslated regions (UTRs)
-               * exon additions, deletions, boundary adjustments
-               * addition of models for alternative splicing variants
-               * merging genes
-               * splitting genes
-               * modeling novel genes
+
+  * annotating untranslated regions (UTRs)
+  * exon additions, deletions, boundary adjustments
+  * addition of models for alternative splicing variants
+  * merging genes
+  * splitting genes
+  * modeling novel genes
+
 - map polyadenylation sites to the genome
 - identify antisense transcripts
 - identify and classify all found splicing variations
@@ -58,13 +60,13 @@ PASA is composed of a pipeline of utilities that perform the following ordered s
 - Validate nearly perfect alignments
          * PASA utilizes only near perfect alignments.  These alignments are required to align with a specified percent identity (typically 95%) along a specified percent of the transcript length (typically 90%).  Each alignment is required to have consensus splice sites at all inferred intron boundaries, including (GT/GC donor with an AG acceptor, or the AT-AC U12-type dinucleotide pairs).
 - Maximal assembly of spliced alignments
-         * The valid transcript alignments are clustered based on genome mapping location and assembled into gene structures that include the maximal number of compatible transcript alignments.  Compatible alignments are those that have identical gene structures in their region of overlap.  The products are termed PASA maximal alignment assemblies.  Those assemblies that contain at least one full-length cDNA are termed FL-assemblies; the rest are non-FL-assembles.  
+  * The valid transcript alignments are clustered based on genome mapping location and assembled into gene structures that include the maximal number of compatible transcript alignments.  Compatible alignments are those that have identical gene structures in their region of overlap.  The products are termed PASA maximal alignment assemblies.  Those assemblies that contain at least one full-length cDNA are termed FL-assemblies; the rest are non-FL-assembles.  
 - Grouping alternatively spliced isoforms
-          * Alignment assemblies that map to the same genomic locus, significantly overlap, and are transcribed on the same strand, are grouped into clusters of assemblies.
+  * Alignment assemblies that map to the same genomic locus, significantly overlap, and are transcribed on the same strand, are grouped into clusters of assemblies.
 - Automatic Genome Annotation
-          * Given a set of existing gene structure annotations, which may include the latest annotation for a given genome or the results of a single ab-initio gene finder, a comparison to the PASA alignment assemblies is performed.  Each alignment assembly is assigned a status identifier based on the results of the annotation comparison. The status identifier indicates whether or not the update is sanctioned as likely to improve the annotation, and the type of update that the assembly provides.  There are over 40 different status identifiers (actually, about 20 since half correspond to FL-assemblies and the other half to non-FL-assemblies).
-           * In the absence of any preexisting gene annotations, novel genes and alternative splicing isoforms of novel genes can be modeled.
-           * At any time, regardless of any existing annotations, users can obtain candidate gene structures based on the longest open reading frame (ORF) found within each PASA alignment assembly.  The output includes a fasta file for the proteins and a GFF3 file describing the gene structures.  This is useful when applied to a previously uncharacterized genome sequence, allowing one to rapidly obtaining a set of candidate gene structures for training various ab-intio gene prediction programs.  In the case of RNA-Seq, PASA can generate a full transcriptome-based genome annotation, identifying likely coding and non-coding transcripts.
+  * Given a set of existing gene structure annotations, which may include the latest annotation for a given genome or the results of a single ab-initio gene finder, a comparison to the PASA alignment assemblies is performed.  Each alignment assembly is assigned a status identifier based on the results of the annotation comparison. The status identifier indicates whether or not the update is sanctioned as likely to improve the annotation, and the type of update that the assembly provides.  There are over 40 different status identifiers (actually, about 20 since half correspond to FL-assemblies and the other half to non-FL-assemblies).
+  * In the absence of any preexisting gene annotations, novel genes and alternative splicing isoforms of novel genes can be modeled.
+  * At any time, regardless of any existing annotations, users can obtain candidate gene structures based on the longest open reading frame (ORF) found within each PASA alignment assembly.  The output includes a fasta file for the proteins and a GFF3 file describing the gene structures.  This is useful when applied to a previously uncharacterized genome sequence, allowing one to rapidly obtaining a set of candidate gene structures for training various ab-intio gene prediction programs.  In the case of RNA-Seq, PASA can generate a full transcriptome-based genome annotation, identifying likely coding and non-coding transcripts.
 
 
 <a name='A_annotPipe'></a>
@@ -72,15 +74,15 @@ PASA is composed of a pipeline of utilities that perform the following ordered s
 
 PASA is only one component of a larger eukayotic annotation pipeline.  Comprehensive genome annotation relies on more than transcript sequence evidence.  Not all genes are expressed under assessed conditions, and some genes are expressed at low levels, which complicates their discovery and proper annotation.  Other forms of evidence are required for comprehensive genome annotation, including ab initio gene predictors and homology to proteins previously discovered in other sequenced genomes.  A complete annotation pipeline, as implemented at the [Broad Institute](http://broadinstitute.org), involves the following steps:
 
-- (A) ab initio gene finding using a selection of the following software tools: http://exon.biology.gatech.edu/[GeneMarkHMM], http://linux1.softberry.com/berry.phtml?topic=index&group=programs&subgroup=gfind[FGENESH], http://augustus.gobics.de/[Augustus], and http://homepage.mac.com/iankorf/[SNAP], http://www.cbcb.umd.edu/software/GlimmerHMM/[GlimmerHMM].
-- (B) protein homology detection and intron resolution using the http://www.ebi.ac.uk/Tools/Wise2/index.html[GeneWise] software and the http://www.ebi.ac.uk/uniref/[uniref90] non-redundant protein database.
-- ( C) alignment of known ESTs, full-length cDNAs, and most recently, http://trinityrnaseq.sf.net[Trinity] RNA-Seq assemblies to the genome.
-- (D) PASA alignment assemblies based on overlapping transcript alignments from step ( C)
-- (E) use of http://evidencemodeler.sf.net[EVidenceModeler (EVM)] to compute weighted consensus gene structure annotations based on the above (A, B, C, D)
+- (A) ab initio gene finding using a selection of the following software tools: [GeneMarkHMM](http://exon.biology.gatech.edu/), [FGENESH](http://linux1.softberry.com/berry.phtml?topic=index&group=programs&subgroup=gfind), [Augustus](http://augustus.gobics.de/), and [SNAP](http://homepage.mac.com/iankorf/), [GlimmerHMM](http://www.cbcb.umd.edu/software/GlimmerHMM/).
+- (B) protein homology detection and intron resolution using the [GeneWise](http://www.ebi.ac.uk/Tools/Wise2/index.html) software and the [uniref90](http://www.ebi.ac.uk/uniref/) non-redundant protein database.
+- (C) alignment of known ESTs, full-length cDNAs, and most recently, [Trinity](http://trinityrnaseq.github.io) RNA-Seq assemblies to the genome.
+- (D) PASA alignment assemblies based on overlapping transcript alignments from step (C)
+- (E) use of [EVidenceModeler (EVM)](http://evidencemodeler.github.io) to compute weighted consensus gene structure annotations based on the above (A, B, C, D)
 - (F) use of PASA to update the EVM consensus predictions, adding UTR annotations and models for alternatively spliced isoforms (leveraging D and E).
-- (G) limited manual refinement of genome annotations (F) using http://www.broadinstitute.org/annotation/argo/[Argo] or http://apollo.berkeleybop.org/current/index.html[Apollo]
+- (G) limited manual refinement of genome annotations (F) using [Apollo](http://apollo.berkeleybop.org/current/index.html)
 
-The following review of eukaryotic genome annotation methods describes in detail the use of PASA in the context of a more complete eukaryotic genome annotation system - see http://130.88.242.202/medicine/Aspergillus/articlesoverflow/22059117.pdf[Haas et al., Mycology. 2011 Oct 3;2(3):118-141].
+The following review of eukaryotic genome annotation methods describes in detail the use of PASA in the context of a more complete eukaryotic genome annotation system - see [Haas et al., Mycology. 2011 Oct 3;2(3):118-141](docs/haas_mycology_2011.pdf).
 
 The use of PASA in both applications: first assembling transcript alignments into PASA alignment assemblies, and then later using those PASA assemblies to update EVM consensus (or other) annotations, are described below. 
 
@@ -97,7 +99,7 @@ Sample data and a preconfigured complete PASA pipeline are available for demonst
 <a name='A_obt_pasa'></a>
 ## Obtaining PASA 
 
-https://github.com/PASApipeline/PASApipeline/releases[Download] the latest version of the PASA software from github.
+[Download](https://github.com/PASApipeline/PASApipeline/releases) the latest version of the PASA software from GitHub.
 
 
 <a name='A_sii'></a>
@@ -111,17 +113,17 @@ https://github.com/PASApipeline/PASApipeline/releases[Download] the latest versi
 In addition to the PASA software obtained here, you will need the following:
 
 - Relational Database
-        * MySQL (http://www.mysql.com[www.mysql.com])
-                .  create a user/password with read-only access
-                .  create a user/password with all privileges
+ * [MySQL](http://www.mysql.com)
+   .  create a user/password with read-only access
+   .  create a user/password with all privileges
 
-- Perl Modules from CPAN (http://www.cpan.org[www.cpan.org]):
-     * DBD::mysql
+- Perl Modules from [CPAN](http://www.cpan.org):
+  * DBD::mysql
 
 - Bioinformatics Tools:
-     * Tom Wu's http://research-pub.gene.com/gmap/[GMAP] cdna alignment utility.
-     * Jim Kent's http://hgwdev.cse.ucsc.edu/~kent/src/blatSrc35.zip[BLAT] aligner
-     * Bill Pearson's http://faculty.virginia.edu/wrpearson/fasta/CURRENT/fasta-36.3.7a.tar.gz[FASTA] general sequence alignment utility.   Note that the fasta utility is bundled with other utilites as part of the Fasta3 suite.  The fasta utility (ie. named fasta35) should be renamed (or symlinked to) 'fasta'.  This utility is required for annotation comparisons, but not needed for alignment assembly or alt-splicing analysis.
+   * Tom Wu's http://research-pub.gene.com/gmap/[GMAP] cdna alignment utility.
+   * Jim Kent's http://hgwdev.cse.ucsc.edu/~kent/src/blatSrc35.zip[BLAT] aligner
+   * Bill Pearson's http://faculty.virginia.edu/wrpearson/fasta/CURRENT/fasta-36.3.7a.tar.gz[FASTA] general sequence alignment utility.   Note that the fasta utility is bundled with other utilites as part of the Fasta3 suite.  The fasta utility (ie. named fasta35) should be renamed (or symlinked to) 'fasta'.  This utility is required for annotation comparisons, but not needed for alignment assembly or alt-splicing analysis.
 
 
 >The utilities provided by each software package above should be available via your PATH setting.
