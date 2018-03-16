@@ -265,7 +265,7 @@ The PASA software can update any preexisting set of protein-coding gene annotati
 <a name='A_gapmd'></a>
 ##### Loading your preexisting protein-coding gene annotations
 
-Comparing to and updating existing gene structure annotations requires that we import these annotations into the PASA database, and are able to extract the suggested updates.  PASA utlizes annotation data adapters to achieve this.  GFF3 data adapters are included in the PASA distribution, but you can write your own, and directly tie the PASA pipeline to your own informatics infrastructure (ie. other relational database).   If you'd prefer to not use GFF3 and to write your own data adapters, visit the [PASA data adapter cookbook](PASA_data_adapters). 
+Comparing to and updating existing gene structure annotations requires that we import these annotations into the PASA database, and are able to extract the suggested updates.  PASA utlizes annotation data adapters to achieve this.  GFF3 data adapters are included in the PASA distribution, but you can write your own, and directly tie the PASA pipeline to your own informatics infrastructure (ie. other relational database).   If you'd prefer to not use GFF3 and to write your own data adapters, visit the [PASA data adapter cookbook](http://pasapipeline.github.io/PASA_data_adapters.html). 
 
 A sample gff3-formatted annotation file is provided in our sample_data directory as *orig_annotations_sample.gff3* and can be loaded like so:
 
