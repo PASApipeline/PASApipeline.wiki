@@ -221,7 +221,7 @@ The PASA pipeline requires separate configuration files for the alignment assemb
 
 The next steps explain the current contents of the sample_data directory. You do NOT need to redo these operations:
 
-- I've copied the ../pasa_conf/pasa.alignAssembly.Template.txt to alignAssembly.config and edited the pasa database name to 'sample_mydb_pasa'.
+- I've copied the $PASAHOME/pasa_conf/pasa.alignAssembly.Template.txt to alignAssembly.config and edited the pasa database name to 'sample_mydb_pasa'.
 - My required input files exist as: genome_sample.fasta, all_transcripts.fasta, and since I have some full-length cDNAs, I'm including 'FL_accs.txt' to identify these as such.
 - I already ran seqclean to generate files: all_transcripts.fasta.clean and all_transcripts.fasta.cln
 
@@ -234,7 +234,7 @@ The following steps, you must execute in order to demonstrate the software. (The
 - Run the PASA alignment assembly pipeline like so:
 
 ```
-     % ../scripts/Launch_PASA_pipeline.pl \
+     %  $PASAHOME/scripts/Launch_PASA_pipeline.pl \
            -c alignAssembly.config -C -R -g genome_sample.fasta \
            -t all_transcripts.fasta.clean -T -u all_transcripts.fasta \
            -f FL_accs.txt --ALIGNERS blat,gmap --CPU 2
@@ -269,13 +269,13 @@ Comparing to and updating existing gene structure annotations requires that we i
 
 A sample gff3-formatted annotation file is provided in our sample_data directory as *orig_annotations_sample.gff3* and can be loaded like so:
 
-     % ../scripts/Load_Current_Gene_Annotations.dbi \
+     % $PASAHOME/scripts/Load_Current_Gene_Annotations.dbi \
          -c alignAssembly.config -g genome_sample.fasta \
          -P orig_annotations_sample.gff3
 
 Before loading your own GFF3-formatted annotation files, be sure to check them for PASA compatibility like so:
 
-     % ../misc_utilities/pasa_gff3_validator.pl orig_annotations_sample.gff3
+     % $PASAHOME/misc_utilities/pasa_gff3_validator.pl orig_annotations_sample.gff3
 
 The above gff3-validator will report any entries in your gff3 file that it does not recognize, understand, or otherwise parse properly.  It's not a general purpose gff3-validator since it cares only about your protein-coding genes.  (note that you should only feed protein-coding genes to PASA using the loader above).
 
@@ -284,9 +284,9 @@ The above gff3-validator will report any entries in your gff3 file that it does 
 
 Now that the original annotations are loaded, we can perform a comparison of the PASA alignment assemblies to these preexisting gene annotations, to identify cases where updates can be automatically performed to gene structures in order to incorporate the transcript alignments.  
 
-I've copied the ../pasa_conf/pasa.annotationCompare.Template.txt file to our working directory as 'annotCompare.config'. Then, I replaced the MYSQLDB=<__MYSQLDB__> line with MYSQLDB='sample_mydb_pasa' as before with the alignAssembly.config file.  Notice this config file contains numerous parameters that can be modified to tune the process to any genome of interest.  We'll leave these values untouched for now, relying on the defaults used by PASA, and we'll revisit parameterization later.  For most purposes, the defaults are well suited.  Run the annotation comparison like so:
+I've copied the $PASAHOME/pasa_conf/pasa.annotationCompare.Template.txt file to our working directory as 'annotCompare.config'. Then, I replaced the MYSQLDB=<__MYSQLDB__> line with MYSQLDB='sample_mydb_pasa' as before with the alignAssembly.config file.  Notice this config file contains numerous parameters that can be modified to tune the process to any genome of interest.  We'll leave these values untouched for now, relying on the defaults used by PASA, and we'll revisit parameterization later.  For most purposes, the defaults are well suited.  Run the annotation comparison like so:
 
-      % ../scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
             -c annotCompare.config -A \
             -g genome_sample.fasta \
             -t all_transcripts.fasta.clean
@@ -309,7 +309,7 @@ The procedure for leveraging RNA-Seq in the PASA pipeline is very straightforwar
 
 In the case of *strand-specific RNA-Seq*, run PASA with the Trinity transcript assemblies as input, including the '--transcribed_is_aligned_orient' parameter, to indicate that the Trinity transcripts were directionally assembled:
 
-     % ../scripts/Launch_PASA_pipeline.pl \
+     % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
            -c alignAssembly.config \
            -C \
            -R -g genome_sample.fasta \
@@ -319,7 +319,7 @@ In the case of *strand-specific RNA-Seq*, run PASA with the Trinity transcript a
 
 The above will cluster and assemble alignments with minimal overlap.  If  your gene density is high and you expect transcripts from neighboring genes to often overlap in their UTR regions,  you can perform more stringent clustering of alignments like so:
 
-      % ../scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
           -c alignAssembly.config \
           -C -R \
           -g genome_sample.fasta \
@@ -330,7 +330,7 @@ The above will cluster and assemble alignments with minimal overlap.  If  your g
 
 Also, as an alternative, If you have existing gene structure annotations that are reasonably accurate, you can cluster Trinity assemblies by locus (annotation-informed clustering) and further augment full-length transcript reconstruction from overlapping inchworm assemblies like so, with the alternative run command:
 
-      % ../scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
           -c alignAssembly.config \
           -C -R \
           -g genome_sample.fasta \
@@ -345,7 +345,7 @@ Also, as an alternative, If you have existing gene structure annotations that ar
 
 In the case of non-strand-specific RNA-Seq, simply exclude the '--transcribed_is_aligned_orient' parameter and run like so:
 
-      % ../scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
           -c alignAssembly.config \
           -C -R \
           -g genome_sample.fasta \
@@ -539,7 +539,7 @@ In our current working directory, there's a file 'clusters_of_valid_alignments.t
 
 The transcribed orientation is +,-, or ?.  The ? orientation should be used only for single-exon transcript alignments for which the orientation of transcription is ambiguous.  By default, PASA assigns all single-exon transcripts that lack evidence of polyadenylation to the ambiguous transcribed orientation.  Given this input file, we can demonstrate the pasa alignment assembler like so:
 
-     % ../scripts/pasa_alignment_assembler_textprocessor.pl < clusters_of_valid_alignments.txt
+     % $PASAHOME/scripts/pasa_alignment_assembler_textprocessor.pl < clusters_of_valid_alignments.txt
 
 Each cluster of transcript alignments is assembled separately and the results are outputted to stdout with illustrations.
 
