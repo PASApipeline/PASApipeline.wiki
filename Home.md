@@ -1,40 +1,37 @@
-= Gene Structure Annotation and Analysis Using PASA =
+# Gene Structure Annotation and Analysis Using PASA 
 
-image:images/PASA_logo.jpg["PASA_logo",height=75]
+<img src="images/PASA_logo.jpg" height=75 />
 
 PASA, acronym for Program to Assemble Spliced Alignments, is a eukaryotic genome annotation tool that exploits spliced alignments of expressed transcript sequences to automatically model gene structures, and to maintain gene structure annotation consistent with the most recently available experimental sequence data.  PASA also identifies and classifies all splicing variations supported by the transcript alignments.  
 
-[NOTE]
-Now available: A hybrid approach to transcript reconstruction using genome-guided and de novo RNA-Seq assemblies to generate a <<A_ComprehensiveTranscriptome, comprehensive transcript database>>.
+>Now available: A hybrid approach to transcript reconstruction using genome-guided and de novo RNA-Seq assemblies to generate a <a href="ComprehensiveTranscriptome">comprehensive transcript database</a>.
 
-[NOTE]
-PASA2 was officially released on June 5th, 2013. PASA2 includes many enhancements from the original PASA including extensive use of multi-threading for increased runtime performance, a modified MySQL database structure enabling the storage of multiple high-quality transcript alignments to be used in transcript assembly, and improved integration of Trinity to support RNA-Seq based genome annotation and generation of a comprehensive transcriptome database.
+## Table of Contents
 
-
-== Table of Contents ==
-
-- <<A_intro, Introduction>>
-- <<A_annotPipe, PASA in the Context of a Complete Eukaryotic Annotation Pipeline>>
-- <<A_sys_overview, System Overview>>
-- <<A_obt_pasa, Obtaining PASA>>
-- <<A_sii, Software Installation Instructions>>
-- <<A_rcdaap, Running the Alignment Assembly Pipeline>>
-- <<A_RNASeq, Leveraging RNA-Seq by the PASA Pipeline>>
-- <<A_ComprehensiveTranscriptome, Build a comprehensive transcriptome database using genome-guided and de novo RNA-Seq assembly>>
-- <<A_acau, Annotation Comparisons and Annotation Updates>>
-- <<A_tourWebPortal, Tour of the PASA web portal>>
-- <<A_polya, Polyadenylation Sites Mapped to the Genome>>
-- <<A_alt_splice, Identification and Classification of All Alternative Splicing Variations>>
+- [Introduction](#A_intro)
+- [PASA in the Context of a Complete Eukaryotic Annotation Pipeline](#A_annotPipe)
+- [System Overview](#A_sys_overview)
+- [Obtaining PASA](#A_obt_pasa)
+- [Software Installation Instructions](#A_sii)
+- [Running the Alignment Assembly Pipeline](#A_rcdaap)
+- [Leveraging RNA-Seq by the PASA Pipeline](#A_RNASeq)
+-  [Build a comprehensive transcriptome database using genome-guided and de novo RNA-Seq assembly](#A_ComprehensiveTranscriptome)
+- [Annotation Comparisons and Annotation Updates](#A_acau)
+- [Tour of the PASA web portal](#A_tourWebPortal)
+- [Polyadenylation Sites Mapped to the Genome](#A_polya)
+- [Identification and Classification of All Alternative Splicing Variations](#A_alt_splice)
 - Other useful applications:
-    * <<A_train,  Extraction of ORFs from PASA assemblies (transcriptome-based auto-annotation and/or reference ORFs for training gene predictors) >>
-    * <<A_oiaa, Alignment assembly using simple text files as input>>
-- <<A_reference, References>>
-- <<A_contact_us, Contact us>>
+    * [Extraction of ORFs from PASA assemblies (transcriptome-based auto-annotation and/or reference ORFs for training gene predictors)](#A_train)
+    * [Alignment assembly using simple text files as input](#A_oiaa)
+- [References](#A_reference)
+- [Contact us](#A_contact_us)
 
-[[A_intro]]
-== Introduction ==
+<a name='A_intro'></a>
+## Introduction
 
-PASA was originally developed at http://www.tigr.org[The Institute for Genomic Research] in 2002 as an effort to automatically improve gene structures in Arabidopsis thaliana. Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
+PASA was originally developed at [The Institute for Genomic Research](https://web.archive.org/web/20020124114416/http://www.tigr.org) in 2002 as an effort to automatically improve gene structures in Arabidopsis thaliana. Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
+
+<img src="images/tigr.gif" />
 
 Functions of PASA include:
 
@@ -70,10 +67,10 @@ PASA is composed of a pipeline of utilities that perform the following ordered s
            * At any time, regardless of any existing annotations, users can obtain candidate gene structures based on the longest open reading frame (ORF) found within each PASA alignment assembly.  The output includes a fasta file for the proteins and a GFF3 file describing the gene structures.  This is useful when applied to a previously uncharacterized genome sequence, allowing one to rapidly obtaining a set of candidate gene structures for training various ab-intio gene prediction programs.  In the case of RNA-Seq, PASA can generate a full transcriptome-based genome annotation, identifying likely coding and non-coding transcripts.
 
 
-[[A_annotPipe]]
-=== PASA in the Context of a Complete Eukaryotic Annotation Pipeline ===
+<a name='A_annotPipe'></a>
+### PASA in the Context of a Complete Eukaryotic Annotation Pipeline ###
 
-PASA is only one component of a larger eukayotic annotation pipeline.  Comprehensive genome annotation relies on more than transcript sequence evidence.  Not all genes are expressed under assessed conditions, and some genes are expressed at low levels, which complicates their discovery and proper annotation.  Other forms of evidence are required for comprehensive genome annotation, including ab initio gene predictors and homology to proteins previously discovered in other sequenced genomes.  A complete annotation pipeline, as implemented at the http://broadinstitute.org[Broad Institute], involves the following steps:
+PASA is only one component of a larger eukayotic annotation pipeline.  Comprehensive genome annotation relies on more than transcript sequence evidence.  Not all genes are expressed under assessed conditions, and some genes are expressed at low levels, which complicates their discovery and proper annotation.  Other forms of evidence are required for comprehensive genome annotation, including ab initio gene predictors and homology to proteins previously discovered in other sequenced genomes.  A complete annotation pipeline, as implemented at the [Broad Institute](http://broadinstitute.org), involves the following steps:
 
 - (A) ab initio gene finding using a selection of the following software tools: http://exon.biology.gatech.edu/[GeneMarkHMM], http://linux1.softberry.com/berry.phtml?topic=index&group=programs&subgroup=gfind[FGENESH], http://augustus.gobics.de/[Augustus], and http://homepage.mac.com/iankorf/[SNAP], http://www.cbcb.umd.edu/software/GlimmerHMM/[GlimmerHMM].
 - (B) protein homology detection and intron resolution using the http://www.ebi.ac.uk/Tools/Wise2/index.html[GeneWise] software and the http://www.ebi.ac.uk/uniref/[uniref90] non-redundant protein database.
@@ -88,8 +85,8 @@ The following review of eukaryotic genome annotation methods describes in detail
 The use of PASA in both applications: first assembling transcript alignments into PASA alignment assemblies, and then later using those PASA assemblies to update EVM consensus (or other) annotations, are described below. 
 
 
-[[A_sys_overview]]
-== System Overview ==
+<a name='A_sys_overview'></a>
+## System Overview
 
 PASA runs on a UNIX/LINUX-based architecture (including mac-osx).  PASA involves components written in Perl and C++.  Utilities used by PASA, including GMAP, are wrapped by Perl code.  Results are provided in summary text files including use of standard formats such as gtf, gff3, bed, fasta, and others.  Results are further available for analysis using the companion suite of Web-based tools and command-line utilities.  Running PASA to generate alignment assemblies requires only two inputs:  the targeted genome in FASTA format and the inputted transcripts (ESTs, de novo RNA-Seq assemblies, etc.) in FASTA format.
 
@@ -97,18 +94,18 @@ In order to compare the assemblies to existing gene structure annotations, and o
 
 Sample data and a preconfigured complete PASA pipeline are available for demonstration purposes, all included in the software distribution.
 
-[[A_obt_pasa]]
-== Obtaining PASA ==
+<a name='A_obt_pasa'></a>
+## Obtaining PASA 
 
 https://github.com/PASApipeline/PASApipeline/releases[Download] the latest version of the PASA software from github.
 
 
-[[A_sii]]
-== Software Installation Instructions ==
+<a name='A_sii'></a>
+## Software Installation Instructions 
 
 
 [[A_psc]]
-=== Prerequisite Software Components ===
+### Prerequisite Software Components
 
 
 In addition to the PASA software obtained here, you will need the following:
@@ -127,11 +124,10 @@ In addition to the PASA software obtained here, you will need the following:
      * Bill Pearson's http://faculty.virginia.edu/wrpearson/fasta/CURRENT/fasta-36.3.7a.tar.gz[FASTA] general sequence alignment utility.   Note that the fasta utility is bundled with other utilites as part of the Fasta3 suite.  The fasta utility (ie. named fasta35) should be renamed (or symlinked to) 'fasta'.  This utility is required for annotation comparisons, but not needed for alignment assembly or alt-splicing analysis.
 
 
-[NOTE]
-The utilities provided by each software package above should be available via your PATH setting.
+>The utilities provided by each software package above should be available via your PATH setting.
 
-[[A_upd]]
-=== Unravelling the PASA distribution ===
+<a name='A_upd'></a>
+### Unravelling the PASA distribution
 
 
 Move the PASA distribution to a location on your filesystem that we can call PASAHOME, such as /usr/local/bin/PASA.  From henceforth, we'll refer to this location as $PASAHOME.
@@ -147,8 +143,8 @@ in the $PASAHOME directory.  This will build the utilities: pasa, slclust, cdbya
 
 
 
-[[A_ccdpp]]
-=== Configuring the PASA Pipeline ===
+<a name='A_ccdpp'></a>
+### Configuring the PASA Pipeline 
 
 
 After installing each of the software tools above, all that is needed before running PASA is to configure it.  The PASA configuration relies on the file:
@@ -167,12 +163,12 @@ After installing each of the software tools above, all that is needed before run
       MYSQL_RW_PASSWORD=(mysql all privileges password)
 
 
-[[A_pwp]]
-=== Setting Up the PASA Web Portal (optional, but highly recommended) ===
+<a name='A_pwp'></a>
+### Setting Up the PASA Web Portal (optional, but highly recommended)
 
 The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the <<A_tourWebPortal, Tour of the PASA web portal>> for examples.
 
-The PASA web portal requires a webserver such as Apache (http://www.apache.org[www.apache.org]), and the http://search.cpan.org/dist/GD/[GD] PERL module to be installed.
+The PASA web portal requires a webserver such as Apache ([www.apache.org](http://www.apache.org)), and the http://search.cpan.org/dist/GD/[GD] PERL module to be installed.
 
 To install the web portal code, recursively copy (cp -r) the $PASAHOME area to the cgi-bin directory of your webserver.  Change permissions on everything so that it is world executable (ie.  % chmod -R 755 ./PASA )
 Now, visit the URL for the status report page for the pasa database you created during the pasa run above.
@@ -186,10 +182,10 @@ $PASAHOME/pasa_conf/conf.txt
 to set the value of
 BASE_PASA_URL=http://yourServerName/cgi-bin/PASA/cgi-bin/
 
-For more info, visit the <<A_tourWebPortal, Tour of the PASA web portal>>
+For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
 
-[[A_rcdaap]]
+<a name='A_rcdaap'></a>
 == Running the Alignment Assembly Pipeline ==
 
 - As input to the command-line driven PASA pipeline, we need only two (potentially three) input files.
@@ -198,8 +194,8 @@ For more info, visit the <<A_tourWebPortal, Tour of the PASA web portal>>
   .  Optional: a file containing the list of accessions corresponding to full-length cDNAs (ie. FL_accs.txt)
 
 
-[[A_sa]]
-=== Step A: cleaning the transcript sequences [Optional, requires seqclean to be installed] ===
+<a name='A_sa'></a>
+### Step A: cleaning the transcript sequences [Optional, requires seqclean to be installed]
 
 Have each of these files in the same 'working' directory.  Then, run the seqclean utility on you transcripts like so:
 
@@ -213,8 +209,8 @@ This will generate several output files including transcripts.fasta.cln and tran
 Both of these can be used as inputs to PASA.  
 
 
-[[A_wtce]]
-=== Step B: Walking Thru A Complete Example Using the Provided Sample Data  ===
+<A name='A_wtce'></a>
+### Step B: Walking Thru A Complete Example Using the Provided Sample Data 
 
 Sample inputs are provided in the $PASAHOME/sample_data directory.  We'll use these inputs to demonstrate the breadth of the software application, including using sample DATA ADAPTERs to import existing gene annotations into the database, and tentative structural updates out.
 
@@ -230,16 +226,15 @@ The next steps explain the current contents of the sample_data directory. You do
 
 The following steps, you must execute in order to demonstrate the software. (The impatient can execute the entire pipeline below by running './run_sample_pipeline.pl'.  If this is your first time through, it helps to walk through the steps below instead.)
 
-[[A_tafaa]]
-==== Transcript alignments followed by alignment assembly ====
+<a name='A_tafaa'></a>
+#### Transcript alignments followed by alignment assembly
 
 - Run the PASA alignment assembly pipeline like so:
 
     % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta \
      -t all_transcripts.fasta.clean -T -u all_transcripts.fasta -f FL_accs.txt --ALIGNERS blat,gmap --CPU 2
 
-[NOTE]
-The '--ALIGNERS' can take values 'gmap', 'blat', or 'gmap,blat', in which case both aligners will be executed in parallel.  The CPU setting determines the number of threads to be used for each process. This is passed on to GMAP to indicate the thread count. In the case of BLAT, the transcript database is split into CPU number of partitions and each partition is searched separately and in parallel using BLAT.  Also, note that if 'gmap,blat' is specified, then you may have up to 2*CPU number of processes running simultaneously.
+>The '--ALIGNERS' can take values 'gmap', 'blat', or 'gmap,blat', in which case both aligners will be executed in parallel.  The CPU setting determines the number of threads to be used for each process. This is passed on to GMAP to indicate the thread count. In the case of BLAT, the transcript database is split into CPU number of partitions and each partition is searched separately and in parallel using BLAT.  Also, note that if 'gmap,blat' is specified, then you may have up to 2*CPU number of processes running simultaneously.
 
 
 This executes the following operations, generating the corresponding output files:
@@ -254,16 +249,15 @@ This executes the following operations, generating the corresponding output file
     * 'sample_mydb_pasa.pasa_alignment_assembly_building.ascii_illustrations.out' :descriptions of alignment assemblies and how they were constructed from the underlying transcript alignments.
     * 'sample_mydb_pasa.pasa_assemblies_described.txt' :tab-delimited format describing the contents of the PASA assemblies, including the identity of those transcripts that were assembled into the corresponding structure.
 
-
-[[A_acau]]
-==== Annotation Comparisons and Annotation Updates ====
+<a name='A_acau'></a>
+#### Annotation Comparisons and Annotation Updates
 *Incorporating PASA Assemblies into Existing Gene Predictions, Changing Exons, Adding UTRs and Alternatively Spliced Models*
 
 The PASA software can update any preexisting set of protein-coding gene annotations to incorporate the PASA alignment evidence, correcting exon boundaries, adding UTRs, and models for alternative splicing based on the PASA alignment assemblies generated above.  
 
 
-[[A_gapmd]]
-===== Loading your preexisting protein-coding gene annotations =====
+<a name='A_gapmd'></a>
+##### Loading your preexisting protein-coding gene annotations
 
 Comparing to and updating existing gene structure annotations requires that we import these annotations into the PASA database, and are able to extract the suggested updates.  PASA utlizes annotation data adapters to achieve this.  GFF3 data adapters are included in the PASA distribution, but you can write your own, and directly tie the PASA pipeline to your own informatics infrastructure (ie. other relational database).   If you'd prefer to not use GFF3 and to write your own data adapters, visit the link:PASA_data_adapters.html[PASA data adapter cookbook]. 
 
@@ -278,7 +272,7 @@ Before loading your own GFF3-formatted annotation files, be sure to check them f
 The above gff3-validator will report any entries in your gff3 file that it does not recognize, understand, or otherwise parse properly.  It's not a general purpose gff3-validator since it cares only about your protein-coding genes.  (note that you should only feed protein-coding genes to PASA using the loader above).
 
 
-===== Performing an annotation comparison and generating an updated gene set =====
+##### Performing an annotation comparison and generating an updated gene set
 
 Now that the original annotations are loaded, we can perform a comparison of the PASA alignment assemblies to these preexisting gene annotations, to identify cases where updates can be automatically performed to gene structures in order to incorporate the transcript alignments.  
 
@@ -290,18 +284,17 @@ Once the annotation comparison is complete, PASA will output a new GFF3 file tha
 
 You should revisit the status_report.cgi web page as described above under Setting Up the PASA Web Portal.  There, you will be able to navigate the results of the comparison and examine the classifications for annotation updates assigned to each pasa alignment assembly.
 
-[NOTE]
-It usually requires at least two cycles of annotation loading, annotation comparison, and annotation updates in order to maximize the incorporation of transcript alignments into gene structures.  Updates made to gene structures in the first round often lead to the capacity to incorporate additional transcript alignments that did not fit well in the context of the earlier gene structures.   You can use the PASA-updated annotations in the GFF3 file created at the end of the annotation comparison step as input for a subsequent annotation comparison round. All of the results from the separate annotation comparison rounds remain accessible via the PASA web portal (see below).  The sample pipeline execution provided as 'run_sample_pipeline.pl' runs the annotation comparison step twice, leveraging the output from the previous round in the subsequent round.
+>It usually requires at least two cycles of annotation loading, annotation comparison, and annotation updates in order to maximize the incorporation of transcript alignments into gene structures.  Updates made to gene structures in the first round often lead to the capacity to incorporate additional transcript alignments that did not fit well in the context of the earlier gene structures.   You can use the PASA-updated annotations in the GFF3 file created at the end of the annotation comparison step as input for a subsequent annotation comparison round. All of the results from the separate annotation comparison rounds remain accessible via the PASA web portal (see below).  The sample pipeline execution provided as 'run_sample_pipeline.pl' runs the annotation comparison step twice, leveraging the output from the previous round in the subsequent round.
 
 
-[[A_RNASeq]]
-== Leveraging RNA-Seq by the PASA Pipeline ==
+<a name='A_RNASeq'></a>
+## Leveraging RNA-Seq by the PASA Pipeline
 
 Illumina RNA-Seq is quickly revolutionizing gene discovery and gene structure annotation in eukaryotes.  Recent enhancements to the PASA pipeline including advancements in RNA-Seq de novo assembly now enable it to make use of these data for gene structure annotation.  It is now relatively straightforward to generate strand-specific RNA-Seq data via Illumina.  Given the great utility of strand-specific data in differentiating between sense and antisense transcription, plus given the great depth of transcriptome sequencing coverage and the great prevalence of antisense transcription,  strand-specific RNA-Seq data is highly preferred by the PASA pipeline.  PASA can still be used quite effectively in the case of non-strand-specific RNA-Seq, but the execution is quite different (see below).  The dUTP strand-specific RNA-Seq method by http://www.ncbi.nlm.nih.gov/pubmed/19620212[Parkhomchuk et al., NAR, 2009] is recommended.  For a comparison of strand-specific methods, see http://www.ncbi.nlm.nih.gov/pubmed/20711195[Comprehensive comparative analysis of strand-specific RNA sequencing methods. by Levin et al, Nat Methods, 2010].
 
 The procedure for leveraging RNA-Seq in the PASA pipeline is very straightforward.  First, assemble the RNA-Seq data using our new http://trinityrnaseq.github.io[Trinity de novo RNA-Seq assembly software].  The RNA-Seq assembly process can be performed in either a genome-guided (recommended) or genome-free way.  Documentation for Trinity RNA-Seq  assembly (genome-guided or genome-free) is provided at http://trinityrnaseq.github.io/#genome_guided[http://trinityrnaseq.github.io/#genome_guided].  Instructions for assembly of strand-specific and non-strand-specific RNA-Seq are provided.
 
-=== Strand-specific RNA-Seq ===
+### Strand-specific RNA-Seq 
 
 In the case of *strand-specific RNA-Seq*, run PASA with the Trinity transcript assemblies as input, including the '--transcribed_is_aligned_orient' parameter, to indicate that the Trinity transcripts were directionally assembled:
 
@@ -322,15 +315,15 @@ Also, as an alternative, If you have existing gene structure annotations that ar
      --gene_overlap 50.0 
 
 
-==== Non-Strand-specific RNA-Seq ====
+#### Non-Strand-specific RNA-Seq
 
 In the case of non-strand-specific RNA-Seq, simply exclude the '--transcribed_is_aligned_orient' parameter and run like so:
 
    % ../scripts/Launch_PASA_pipeline.pl -c alignAssembly.config -C -R -g genome_sample.fasta -t Trinity.fasta --ALIGNERS blat,gmap
 
 
-[[A_ComprehensiveTranscriptome]]
-== Build a Comprehensive Transcriptome Database Using Genome-guided and De novo RNA-Seq Assembly ==
+<a name='A_ComprehensiveTranscriptome'></a>
+## Build a Comprehensive Transcriptome Database Using Genome-guided and De novo RNA-Seq Assembly
 
 Depending on the genome and transcriptome samples under study, the genome may provide a limited view into the transcriptome. Our comprehensive transcriptome database-generating pipeline aims to:
 
@@ -342,8 +335,7 @@ The transcripts are identified and included along with the PASA assemblies yield
 
 Our system for building the comprehensive transcriptome database requires multiple sources of inputs: 1. http://trinityrnaseq.github.io[Trinity de novo] RNA-Seq assemblies (ex. Trinity.fasta), 2. http://trinityrnaseq.github.io/genome_guided_trinity.html[Trinity genome-guided] RNA-Seq assemblies (ex. Trinity.GG.fasta), and (optionally) 3. http://cufflinks.cbcb.umd.edu/[Cufflinks] transcript structures (ex. cufflinks.gtf).
 
-[NOTE]
-When applying Trinity to RNA-Seq samples derived from microbial eukaryotes, using either genome-free or genome-guided de novo assembly, be sure to use the '--jaccard_clip' parameter to reduce the occurrence of falsely-fused genome-neighboring transcripts.  Also, only include Cufflinks transcripts if applying the approach to expansive genomes of animals such as mouse or human, and exclude Cufflinks from application to compact microbial eukaryotic genomes.
+>When applying Trinity to RNA-Seq samples derived from microbial eukaryotes, using either genome-free or genome-guided de novo assembly, be sure to use the '--jaccard_clip' parameter to reduce the occurrence of falsely-fused genome-neighboring transcripts.  Also, only include Cufflinks transcripts if applying the approach to expansive genomes of animals such as mouse or human, and exclude Cufflinks from application to compact microbial eukaryotic genomes.
 
 
 After generating the inputs according to their separate procedures linked above, you can run PASA according to the following steps:
@@ -386,8 +378,8 @@ The classifications include:
   TDN_noMap : no alignment to the genome reported (missing from the genome).
 
 
-[[A_tourWebPortal]]
-== Tour of the PASA web portal ==
+<a name='A_tourWebPortal'></a>
+## Tour of the PASA web portal
 
 The results from running PASA on our sample data set can be examined via the PASA web portal.  For example purposes, I've saved a few of the reports generated by the PASA web displays (note pages are generated on-the-fly, however these are provided as static only for example purposes).
 
@@ -398,8 +390,8 @@ The results from running PASA on our sample data set can be examined via the PAS
 The above are just a few examples.  Install the PASA portal and navigate your PASA results.
 
 
-[[A_polya]]
-== Polyadenylation Sites Mapped to the Genome ==
+<a name='A_polya'></a>
+## Polyadenylation Sites Mapped to the Genome
 
 If *seqclean* was used to clean the transcript sequences, and both the cleaned and original transcript databases were provided in the alignment assembly run of the PASA pipeline as described, then the polyadenylation sites as evidenced in the original transcript sequences and identified as part of the seqclean process were mapped to the genome.  The termini of the polyadenylated transcripts are compared to the genome, and those transcripts that truly appear to be polyadenylated and not resulting from an artifact of internal priming to an A-rich region, are reported as candidate polyA sites.  The genome coordinate reported as the polyA site is the nucleotide to which polyA is added, so it corresponds to the last non-polyA nucleotide of the polyadenylated transcript.  An example of a candidate polyA site can be extracted from one of the log files (default 'pasa_run.$pid.log/polyAsite_analysis.out') like so:
 
@@ -425,7 +417,7 @@ The accession is bundled like so:
 
 The rest of the header indicates the number of transcripts supporting this polyA site followed by the list of those transcript accessions.  The examples above were extracted from our sample data set provided.  A more compelling example for Arabidopsis, using spliced transcripts only, is as follows:
 
----------------------------------------------------------------------------------------------------------------
+```
 >chr5-506542_- 44 transcripts: gi|86086725|gb|DR382484.1|DR382484,gi|86082384|gb|DR378143.1|DR378143,gi|86082270|gb|DR378029.1|DR378029,gi|86082193|gb|DR377952.1|DR37795
 2,gi|86082172|gb|DR377931.1|DR377931,gi|86082156|gb|DR377915.1|DR377915,gi|86082123|gb|DR377882.1|DR377882,gi|86082071|gb|DR377830.1|DR377830,gi|86081971|gb|DR377730.
 1|DR377730,gi|86081887|gb|DR377646.1|DR377646,gi|86081885|gb|DR377644.1|DR377644,gi|86081868|gb|DR377627.1|DR377627,gi|86081709|gb|DR377466.1|DR377466,gi|86081657|gb|
@@ -437,14 +429,13 @@ DR377414.1|DR377414,gi|86081635|gb|DR377392.1|DR377392,gi|86081559|gb|DR377316.1
 867798|gb|DR188750.1|DR188750,gi|85867058|gb|DR188010.1|DR188010,gi|49285508|gb|BP634256.1|BP634256,gi|32888810|gb|CB264037.1|CB264037,gi|32888295|gb|CB263522.1|CB263
 522,gi|32885705|gb|CB260932.1|CB260932,gi|32885650|gb|CB260877.1|CB260877
 GTTTTATCTTTGTGACTTTATTAATCCTAAGACTATTATGGGTTTGTATTaaagtttgcttctttcttgctcactacacaattaagattcaagcccattg
--------------------------------------------------------------------------------------------------------------------------- 
+```
 
-[NOTE]
-Polyadenylation sites identified here require that there is evidence of polyadenylation in the original transcript sequence.  Other systems examine clusters of transcript alignment termini within windows.  This is not done here *yet* as part of PASA.  Only those polyA sites supported by experimental evidence of polyadenylation are reported.  Also, the poly-A analysis modules were built based on EST sequencing and are not yet updated for use with next-gen RNA-Seq analysis.
+>Polyadenylation sites identified here require that there is evidence of polyadenylation in the original transcript sequence.  Other systems examine clusters of transcript alignment termini within windows.  This is not done here *yet* as part of PASA.  Only those polyA sites supported by experimental evidence of polyadenylation are reported.  Also, the poly-A analysis modules were built based on EST sequencing and are not yet updated for use with next-gen RNA-Seq analysis.
 
 
-[[A_alt_splice]]
-== Identification and Classification of All Alternative Splicing Variations ==
+<a name='A_alt_splice'></a>
+## Identification and Classification of All Alternative Splicing Variations
 
 PASA is a tool well suited to the identification and classification of alternative splicing isoforms as evidenced by incompatible transcript alignments.  Overlapping alignments found incompatible in that they have some structural difference within their overlapping region, and due to their nature of incompatibility, they are relegated to different but overlapping alignment assemblies.  PASA performs and all-vs-all comparison among the clustered overlapping alignment assemblies to identify the following categories of splicing variations:
 
@@ -460,7 +451,7 @@ The results are available in the default output files, with examples below shown
 
 File '$\{mysql_db}.alt_splice_label_combinations.dat' :a tab-delimited listing that contains all unique splicing labels for each pasa alignment assembly labeled with a variation.  For example:
 
--------------------------------------------------------------------------------------------------
+```
 genome  pasa_acc  assembly_cluster   combinations_of_labels
 68711   asmbl_2 1       ends_in_intron
 68711   asmbl_6 3       alt_donor
@@ -471,12 +462,12 @@ genome  pasa_acc  assembly_cluster   combinations_of_labels
 68711   asmbl_24        14      spliced_intron, starts_in_intron
 68711   asmbl_23        14      retained_intron
 ...
---------------------------------------------------------------------------------------------------
+```
 
 
 File '$\{mysql_db}.indiv_splice_labels_and_coords.dat' provides the genome coordinates for each alternative splicing label applied to each corresponding pasa alignment assembly.  For example:
 
---------------------------------------------------------------------------------------------------
+```
 genome_acc  pasa_acc  assembly_cluster altsplice_label  genome_lend genome_rend transcribed_orient list_of_cdnas_supporting_variation
 68711   asmbl_10        6       alt_acceptor    35633   35634   -       gi|42468094|emb|BX819464.1|CNS0A8YA
 68711   asmbl_11        6       alt_acceptor    35639   35640   -       gi|6782248|emb|AJ271597.1|ATH271597
@@ -491,14 +482,14 @@ genome_acc  pasa_acc  assembly_cluster altsplice_label  genome_lend genome_rend 
 68711   asmbl_10        6       alt_acceptor    35633   35634   -       gi|42468094|emb|BX819464.1|CNS0A8YA
 68711   asmbl_9 6       alt_acceptor    35639   35640   -       gi|11125656|emb|AJ294534.1|ATH294534,gi|13398925|emb|AJ276619.1|ATH276619
 ...
-------------------------------------------------------------------------------------------------------------
+```
 
 The PASA web portal provides numerous reports, graphs, and illustrations to navigate the results of the automated alternative splicing analysis.
 
 
 
-[[A_oiaa]]
-== Only Interested in Alignment Assembly? ==
+<a name='A_oiaa'></a>
+## Only Interested in Alignment Assembly?
 
 In our current working directory, there's a file 'clusters_of_valid_alignments.txt' that contains all the clusters of valid alignments in a simple text format like so:
 
@@ -514,7 +505,7 @@ Each cluster of transcript alignments is assembled separately and the results ar
 
 *Example input*
 
--------------------------------------------------------------------
+```
 // cluster: 52
 gi|14532493|gb|AY039871.1|,-,38468-38715,38808-39953
 gi|14532527|gb|AY039888.1|,-,38468-38715,38808-39953
@@ -546,11 +537,11 @@ gi|86084686|gb|DR380445.1|DR380445,-,38331-38715,38912-39127
 gi|8678774|gb|AV519247.1|AV519247,-,38401-38715,38808-38918
 gi|8682044|gb|AV522517.1|AV522517,-,38486-38715,38912-39124
 gi|8700432|gb|AV538676.1|AV538676,-,38506-38715,38912-39282     
-----------------------------------------------------------------
+```
 
 *Corresponding Output*
 
-------------------------------------------------------------------
+```
 Individual Alignments: (30)
   0 -------------->      <---------------------------------------       (a+/s-)gi|21403701|gb|AY084991.1|
   1 -------------->      <--------      (a+/s-)gi|86084686|gb|DR380445.1|DR380445
@@ -592,10 +583,10 @@ ASSEMBLIES: (2)
 
 Assembly(1): orient(a-/s-) align: 38401(1461)-38715(1147)>YY....XX<38808(1146)-39953(1)
 Assembly(2): orient(a-/s-) align: 38331(1427)-38715(1043)>YY....XX<38912(1042)-39953(1)                    
-------------------------------------------------------------------------------------------------------------
+```
 
-[[A_train]]
-== Extraction of ORFs from PASA assemblies (auto-annotation and/or reference ORFs for training gene predictors) ==
+<a name='A_train'></a>
+## Extraction of ORFs from PASA assemblies (auto-annotation and/or reference ORFs for training gene predictors)
 
 The PASA alignment assemblies can be used to automatically extract protein coding regions to be used for automated transcript-based genome annotation and/or for generating a high quality data set for training ab initio gene predictors (ex. Augustus, SNAP, genemarkHMM, glimmerHMM, etc.).  Our http://transdecoder.sf.net[TransDecoder] software, bundled with PASA, is used to identify likely coding regions.
 
@@ -613,6 +604,7 @@ This should generate a series of files, described below:
 
 The 'fasta.transdecoder.pep' file has headers like so:
 
+```
  >asmbl_10|m.58 asmbl_10|g.58  ORF asmbl_10|g.58 asmbl_10|m.58 type:5prime_partial len:107 (+) asmbl_10:1-322(+)
  >asmbl_10|m.57 asmbl_10|g.57  ORF asmbl_10|g.57 asmbl_10|m.57 type:complete len:515 (+) asmbl_10:156-1700(+)
  >asmbl_100|m.113 asmbl_100|g.113  ORF asmbl_100|g.113 asmbl_100|m.113 type:complete len:208 (-) asmbl_100:205-828(-)
@@ -624,14 +616,14 @@ The 'fasta.transdecoder.pep' file has headers like so:
  >asmbl_120|m.126 asmbl_120|g.126  ORF asmbl_120|g.126 asmbl_120|m.126 type:3prime_partial len:520 (+) asmbl_120:61-1620(+)
  >asmbl_121|m.136 asmbl_121|g.136  ORF asmbl_121|g.136 asmbl_121|m.136 type:3prime_partial len:189 (+) asmbl_121:803-1371(+)
  >asmbl_122|m.145 asmbl_122|g.145  ORF asmbl_122|g.145 asmbl_122|m.145 type:5prime_partial len:394 (+) asmbl_122:1-1184(+)
-
+```
 
 The accession corresponds to the PASA assembly. The type indicator can be any of the following: complete, 5prime_partial, 3prime_partial, or internal.  The 5prime_partial are missing a start codon and translate to the very 5' end, 3prime_partial are missing a stop codon and translate to their very 3' end, and internal translate from the first to the last basepair in the sequence, missing a start and a stop codon.  The 'complete' category are of greatest interest for the prospects of ab initio genefinder training.  Typically, we would search these complete proteins against the non-redundant protein database at GenBank and identify those ORFs that have good database matches across most of their length.  Such entries can be confidently used for training, in addition to those particularly long ORFs that do not match known proteins and are sufficiently complex in sequence.
    
 
 
-[[A_reference]]
-== References ==
+<a name='A_reference'></a>
+## References 
 
 The PASA software and its original application are described in: 
 
@@ -656,10 +648,10 @@ Earlier work involving the incorporation of RNA-Seq data into gene structure ann
 - Rhind, et al. (2011) Comparative Functional Genomics of the Fission Yeasts. http://www.ncbi.nlm.nih.gov/pubmed/21511999[Science. 2011 Apr 21].
 - Haas, et al. (2011) Approaches to Fungal Genome Annotation http://www.ncbi.nlm.nih.gov/pubmed/22059117[Mycology. 2011 Oct 3;2(3):118-141.]
 
-[[A_contact_us]]
-== Contact Us  ==
+<a name='A_contact_us'></a>
+## Contact Us 
 
 Questions, suggestions, comments, etc?
 
-Join and add discussions at the PASA pipeline users google group: https://groups.google.com/forum/\#!forum/pasapipeline-users[https://groups.google.com/forum/#!forum/pasapipeline-users]
+Join and add discussions at the PASA pipeline users google group: [https://groups.google.com/forum/#!forum/pasapipeline-users](https://groups.google.com/forum/\#!forum/pasapipeline-users)
 
