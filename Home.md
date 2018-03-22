@@ -123,7 +123,7 @@ In addition to the PASA software obtained here, you will need the following:
 - Bioinformatics Tools:
    * Tom Wu's [GMAP](http://research-pub.gene.com/gmap/) cdna alignment utility.
    * Jim Kent's [BLAT](http://hgwdev.cse.ucsc.edu/~kent/src/blatSrc35.zip) aligner
-   * Bill Pearson's [FASTA](http://faculty.virginia.edu/wrpearson/fasta/CURRENT/fasta-36.3.7a.tar.gz) general sequence alignment utility.   Note that the fasta utility is bundled with other utilities as part of the Fasta3 suite.  The fasta utility (ie. named fasta3...) should be renamed (or symlinked to) 'fasta'.  This utility is required for annotation comparisons, but not needed for alignment assembly or alt-splicing analysis.
+   * Bill Pearson's [FASTA](http://faculty.virginia.edu/wrpearson/fasta/fasta36/fasta-36.3.8g.tar.gz) general sequence alignment utility.   Note that the fasta utility is bundled with other utilities as part of the Fasta3 suite.  The fasta utility (ie. named fasta3...) should be renamed (or symlinked to) 'fasta'.  This utility is required for annotation comparisons, but not needed for alignment assembly or alt-splicing analysis.
 
 
 >The utilities provided by each software package above should be available via your PATH setting.
