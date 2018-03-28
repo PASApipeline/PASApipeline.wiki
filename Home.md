@@ -18,7 +18,7 @@ PASA, acronym for Program to Assemble Spliced Alignments, is a eukaryotic genome
 <a name='A_intro'></a>
 ## Introduction
 
-PASA was originally developed at [The Institute for Genomic Research](https://web.archive.org/web/20020124114416/http://www.tigr.org) in 2002 as an effort to automatically improve gene structures in Arabidopsis thaliana. Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
+PASA was originally developed at [The Institute for Genomic Research](https://web.archive.org/web/20020124114416/http://www.tigr.org) in the early 2000's as an effort to automatically improve gene structures in Arabidopsis thaliana. Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
 
 <img src="images/tigr.gif" />
 
