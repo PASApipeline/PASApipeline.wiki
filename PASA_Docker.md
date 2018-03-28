@@ -12,11 +12,12 @@ Pull the latest Docker image for PASA like so:
 Given a target genome, transcripts, and PASA run-configuration file, you can run PASA from within Docker like so:
 
     # here, $base_dir corresponds to your working directory that contains your input data.
+    #   Replace $base_dir with your actual directory name (don't use it as a variable)
 
     %  docker run --rm -it -v /tmp:/tmp -v $base_dir:$base_dir \
          pasapipeline/pasapipeline:latest \
          bash -c 'cd /$base_dir && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
-                     -c alignAssembly.conf -C -R -g genome.fa -t transcripts.cdna.fasta '
+                     -c alignAssembly.conf -C -R --ALIGNER gmap -g genome.fa -t transcripts.cdna.fasta '
 
 
 
