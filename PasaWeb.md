@@ -12,7 +12,7 @@ The above are just a few examples.  Install the PASA portal and navigate your PA
 
 
 <a name='A_pwp'></a>
-### Setting Up the PASA Web Portal (optional, but highly recommended)
+### Setting Up the PASA Web Portal
 
 The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the [Tour of the PASA web portal](#A_tourWebPortal) for examples.
 
