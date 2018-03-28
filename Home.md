@@ -1,6 +1,6 @@
 # Gene Structure Annotation and Analysis Using PASA 
 
-<img src="images/PASA_logo.jpg" height=75 />
+<img src="images/PASA_logo.jpg" />
 
 PASA, acronym for Program to Assemble Spliced Alignments, is a eukaryotic genome annotation tool that exploits spliced alignments of expressed transcript sequences to automatically model gene structures, and to maintain gene structure annotation consistent with the most recently available experimental sequence data.  PASA also identifies and classifies all splicing variations supported by the transcript alignments.  
 
@@ -90,27 +90,8 @@ Sample data and a preconfigured complete PASA pipeline are available for demonst
 
 [Download](https://github.com/PASApipeline/PASApipeline/releases) the latest version of the PASA software from GitHub.
 
+See the wiki tabs to the right for installation instructions and tutorials.
 
-
-
-<a name='A_pwp'></a>
-### Setting Up the PASA Web Portal (optional, but highly recommended)
-
-The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the [Tour of the PASA web portal](#A_tourWebPortal) for examples.
-
-The PASA web portal requires [lighttpd](https://www.lighttpd.net/), and the [GD](http://search.cpan.org/dist/GD/) PERL module to be installed.
-
-To run PASA web, execute:
-
-    %   $PASAHOME/run_PasaWeb.pl 8080
-
-where we specified a port number 8080 (you can choose a different port if needed).   Then visit the PASA web portal at:
-
-    http://localhost:8080/index.html
-
-If this works, you should be prompted to enter the name of your PASA database.  Do this according to the instructions provided and begin navigating the PASA web portal.
-
-PASA web provides some summary statistics and links to additional web-based utilities for navigating the results from your pasa run.
 
 For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
