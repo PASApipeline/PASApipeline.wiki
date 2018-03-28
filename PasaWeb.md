@@ -26,6 +26,8 @@ where we specified a port number 8080 (you can choose a different port if needed
 
     http://localhost:8080/index.html
 
-If this works, you should be prompted to enter the name of your PASA database.  Do this according to the instructions provided and begin navigating the PASA web portal.
+If this works, you should be prompted to enter the name of your PASA database.  Do this according to the instructions provided and begin navigating the PASA web portal.  An example view is shown below:
+
+<img src="images/pasaweb_entry.png" width=400 />
 
 PASA web provides some summary statistics and links to additional web-based utilities for navigating the results from your pasa run.
