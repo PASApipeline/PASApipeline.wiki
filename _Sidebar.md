@@ -1,1 +1,11 @@
 * [PASA Pipeline Wiki Home](Home)
+* [Software Installation Instructions](Pasa_installation_instructions)
+* [Running the Alignment Assembly Pipeline](PASA_alignment_assembly)
+* [Leveraging RNA-Seq by the PASA Pipeline](PASA_RNAseq)
+* [Build a comprehensive transcriptome database, integrating genome-guided and genome-free transcript reconstructions](PASA_comprehensive_db)
+* [Genome annotation - comparisons and updates](PASA_genome_annotation)
+* [Alternative Splicing Analysis](PASA_alt_splicing)
+* Other useful PASA applications
+    * [Polyadenylation site discovery and annotation](PASA_polyA_sites)
+    * [Generating Ab initio gene predictor training sets](PASA_abinitio_training_sets)
+
