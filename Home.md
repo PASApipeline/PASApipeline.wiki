@@ -2,7 +2,7 @@
 
 <img src="images/PASA_logo.jpg" />
 
-PASA, acronym for Program to Assemble Spliced Alignments, is a eukaryotic genome annotation tool that exploits spliced alignments of expressed transcript sequences to automatically model gene structures, and to maintain gene structure annotation consistent with the most recently available experimental sequence data.  PASA also identifies and classifies all splicing variations supported by the transcript alignments.  
+PASA, acronym for Program to Assemble Spliced Alignments (and pronounced 'pass-uh'), is a eukaryotic genome annotation tool that exploits spliced alignments of expressed transcript sequences to automatically model gene structures, and to maintain gene structure annotation consistent with the most recently available experimental sequence data.  PASA also identifies and classifies all splicing variations supported by the transcript alignments.  
 
 >Now available: A hybrid approach to transcript reconstruction using genome-guided and de novo RNA-Seq assemblies to generate a <a href="ComprehensiveTranscriptome">comprehensive transcript database</a>.
 
@@ -18,7 +18,7 @@ PASA, acronym for Program to Assemble Spliced Alignments, is a eukaryotic genome
 <a name='A_intro'></a>
 ## Introduction
 
-PASA was originally developed at [The Institute for Genomic Research](https://web.archive.org/web/20020124114416/http://www.tigr.org) in the early 2000's as an effort to automatically improve gene structures in Arabidopsis thaliana. Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
+[PASA](https://www.ncbi.nlm.nih.gov/pubmed/14500829) was originally developed at [The Institute for Genomic Research](https://web.archive.org/web/20020124114416/http://www.tigr.org) in the early 2000's as an effort to automatically [improve gene structures in Arabidopsis thaliana](http://www.plantphysiol.org/content/132/2/461.short). Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
 
 <img src="images/tigr.gif" />
 
