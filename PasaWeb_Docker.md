@@ -15,4 +15,4 @@ Then, launch PasaWeb from Docker like so:
 
 where the 9000 number above is the port number that we want to use on the system.  You can choose a different port number if you'd like (eg. 8080 is a commonly used one).
 
-Once the above is running, you can then visit PasaWeb via your web browser.  
+Once the above is running, you can then visit PasaWeb via your web browser.  Then, follow the documentation for [PasaWeb] to begin navigating your data.
