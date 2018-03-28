@@ -8,4 +8,6 @@
 * Other useful PASA applications
     * [Polyadenylation site discovery and annotation](PASA_polyA_sites)
     * [Generating Ab initio gene predictor training sets](PASA_abinitio_training_sets)
+* Miscellaneous tidbits
+    * [Just PASA alignment assembly from descriptive text files](PASA_just_align_assembly)
 
