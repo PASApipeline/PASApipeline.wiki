@@ -9,3 +9,23 @@ The results from running PASA on our sample data set can be examined via the PAS
 
 The above are just a few examples.  Install the PASA portal and navigate your PASA results.
 
+
+
+<a name='A_pwp'></a>
+### Setting Up the PASA Web Portal (optional, but highly recommended)
+
+The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the [Tour of the PASA web portal](#A_tourWebPortal) for examples.
+
+The PASA web portal requires [lighttpd](https://www.lighttpd.net/), and the [GD](http://search.cpan.org/dist/GD/) PERL module to be installed.
+
+To run PASA web, execute:
+
+    %   $PASAHOME/run_PasaWeb.pl 8080
+
+where we specified a port number 8080 (you can choose a different port if needed).   Then visit the PASA web portal at:
+
+    http://localhost:8080/index.html
+
+If this works, you should be prompted to enter the name of your PASA database.  Do this according to the instructions provided and begin navigating the PASA web portal.
+
+PASA web provides some summary statistics and links to additional web-based utilities for navigating the results from your pasa run.
