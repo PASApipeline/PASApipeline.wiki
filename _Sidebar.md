@@ -10,6 +10,7 @@
     * [Polyadenylation site discovery and annotation](PASA_polyA_sites)
     * [Generating Ab initio gene predictor training sets](PASA_abinitio_training_sets)
 * [Navigating PASA reports via Pasa Web](PasaWeb)
+    * [Running PasaWeb via Docker](PasaWeb_Docker)
 * Miscellaneous tidbits
     * [Just PASA alignment assembly from descriptive text files](PASA_just_align_assembly)
 
