@@ -104,7 +104,7 @@ For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
 The PASA software and its original application are described in: 
 
-- Haas, B.J., Delcher, A.L., Mount, S.M., Wortman, J.R., Smith Jr, R.K., Jr., Hannick, L.I., Maiti, R., Ronning, C.M., Rusch, D.B., Town, C.D. et al. (2003) Improving the Arabidopsis genome annotation using maximal transcript alignment assemblies. [Nucleic Acids Res, 31, 5654-5666](http://nar.oupjournals.org/cgi/content/full/31/19/5654).  
+- Haas, B.J., Delcher, A.L., Mount, S.M., Wortman, J.R., Smith Jr, R.K., Jr., Hannick, L.I., Maiti, R., Ronning, C.M., Rusch, D.B., Town, C.D. et al. (2003) Improving the Arabidopsis genome annotation using maximal transcript alignment assemblies. [Nucleic Acids Res, 31, 5654-5666](https://www.ncbi.nlm.nih.gov/pubmed/14500829).  
 
 The use of PASA to analyze polyadenylation signals is described in:
 
