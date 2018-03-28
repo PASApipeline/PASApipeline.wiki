@@ -20,4 +20,18 @@ Given a target genome, transcripts, and PASA run-configuration file, you can run
                      -c alignAssembly.conf -C -R --ALIGNER gmap -g genome.fa -t transcripts.cdna.fasta '
 
 
+and just to give you a concrete example of how I do this in my own environment (with paths specified according to my project structure), my own docker command for running PASA on the provided sample data is:
+
+    %   sudo docker run --rm -it \
+          -v /tmp:/tmp \
+          -v /home/bhaas/GITHUB/pasapipeline/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
+           pasapipeline/pasapipeline:latest \
+            bash -c 'cd /home/bhaas/GITHUB/pasapipeline/sample_data \
+                  && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
+                  -c sqlite.confs/alignAssembly.config -C -R \
+                  --ALIGNER gmap -g genome_sample.fasta -t all_transcripts.fasta.clean'
+
+and the provided sqlite.confs/alignAssembly.config is set up to use a SQLite database at /tmp/sample_mydb_pasa.sqlite
+
+
 
