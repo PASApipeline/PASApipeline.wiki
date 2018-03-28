@@ -112,25 +112,28 @@ Sample data and a preconfigured complete PASA pipeline are available for demonst
 
 In addition to the PASA software obtained here, you will need the following:
 
-- Relational Database
+- Relational Database  (SQLite or MySQL)
  * [MySQL](http://www.mysql.com)
+   *  the more challenging option (go with SQLite for ease of use)
    *  create a user/password with read-only access
    *  create a user/password with all privileges
+ * [SQLite](https://www.sqlite.org/index.html)
 
 - Perl Modules from [CPAN](http://www.cpan.org):
   * DBD::mysql
+  * DBD::SQLite
 
 - Bioinformatics Tools:
-   * Tom Wu's [GMAP](http://research-pub.gene.com/gmap/) cdna alignment utility.
-   * Jim Kent's [BLAT](http://hgwdev.cse.ucsc.edu/~kent/src/blatSrc35.zip) aligner
+   * Tom Wu's [GMAP](http://research-pub.gene.com/gmap/src/gmap-gsnap-2017-11-15.tar.gz) cdna alignment utility.
+   * Jim Kent's [BLAT](http://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64/blat/blat) aligner
    * Bill Pearson's [FASTA](http://faculty.virginia.edu/wrpearson/fasta/fasta36/fasta-36.3.8g.tar.gz) general sequence alignment utility.   Note that the fasta utility is bundled with other utilities as part of the Fasta3 suite.  The fasta utility (ie. named fasta3...) should be renamed (or symlinked to) 'fasta'.  This utility is required for annotation comparisons, but not needed for alignment assembly or alt-splicing analysis.
-
 
 >The utilities provided by each software package above should be available via your PATH setting.
 
+The full set of instructions for installing PASA are available in a [Dockerfile](https://github.com/PASApipeline/PASApipeline/blob/master/Docker/Dockerfile), and a corresponding [Docker image](https://hub.docker.com/r/pasapipeline/pasapipeline/) is available for the PASA pipeline for those that prefer to use Docker.
+
 <a name='A_upd'></a>
 ### Unravelling the PASA distribution
-
 
 Move the PASA distribution to a location on your filesystem that we can call PASAHOME, such as /usr/local/bin/PASA.  From henceforth, we'll refer to this location as $PASAHOME.
 
@@ -140,14 +143,8 @@ Build the components of PASA that require compilation by running:
 
 in the $PASAHOME directory.  This will build the utilities: pasa, slclust, cdbyank, and cdbfasta, and place them in the $PASAHOME/bin directory.
 
-
-- Optional: *seqclean*  $PASAHOME/seqclean provides the seqclean sofware developed by the TIGR Gene Index Group, and distributed along with PASA by permisson of John Quackenbush.  This is needed for cleaning EST sequences and identifying candidate polyadenylation sites.  Install the software by following the instructions provided. 
-
-
-
 <a name='A_ccdpp'></a>
 ### Configuring the PASA Pipeline 
-
 
 After installing each of the software tools above, all that is needed before running PASA is to configure it.  The PASA configuration relies on the file:
       $PASAHOME/pasa_conf/conf.txt
@@ -155,7 +152,9 @@ After installing each of the software tools above, all that is needed before run
       A template configuration file is provided at
       $PASAHOME/pasa_conf/pasa.CONFIG.template
 
-      Simply copy pasa.CONFIG.template to conf.txt and set the values for your MySQL database settings.  You only need concern yourself with the following values:
+You can simply copy pasa.CONFIG.template to conf.txt and update settings as needed.
+
+If you're using MySQL, set the values for your MySQL database settings.  You only need concern yourself with the following values:
       PASA_ADMIN_EMAIL=(your email address)
       
       MYSQLSERVER=(your mysql server name)
@@ -164,25 +163,26 @@ After installing each of the software tools above, all that is needed before run
       MYSQL_RW_USER=(mysql all privileges username)
       MYSQL_RW_PASSWORD=(mysql all privileges password)
 
+If you're using SQLite, then the MySQL settings above are not essential.
 
 <a name='A_pwp'></a>
 ### Setting Up the PASA Web Portal (optional, but highly recommended)
 
 The PASA web portal provides a number of useful reports, search capabilities, and visualizations that can help with exploring the PASA assemblies and proposed annotation updates.  Visit the [Tour of the PASA web portal](#A_tourWebPortal) for examples.
 
-The PASA web portal requires a webserver such as Apache ([www.apache.org](http://www.apache.org)), and the [GD](http://search.cpan.org/dist/GD/) PERL module to be installed.
+The PASA web portal requires [lighttpd](https://www.lighttpd.net/), and the [GD](http://search.cpan.org/dist/GD/) PERL module to be installed.
 
-To install the web portal code, recursively copy (cp -r) the $PASAHOME area to the cgi-bin directory of your webserver.  Change permissions on everything so that it is world executable (ie.  % chmod -R 755 ./PASA )
-Now, visit the URL for the status report page for the pasa database you created during the pasa run above.
+To run PASA web, execute:
 
-     http://yourServerName/cgi-bin/PASA/cgi-bin/status_report.cgi?db=$mysqldb
+    %   $PASAHOME/run_PasaWeb.pl 8080
 
-This will provide some summary statistics and links to additional web-based utilities for navigating the results from your pasa run.
+where we specified a port number 8080 (you can choose a different port if needed).   Then visit the PASA web portal at:
 
-Now that you have a URL for your base PASA url, update your original configuration file at:
-$PASAHOME/pasa_conf/conf.txt 
-to set the value of
-BASE_PASA_URL=http://yourServerName/cgi-bin/PASA/cgi-bin/
+    http://localhost:8080/index.html
+
+If this works, you should be prompted to enter the name of your PASA database.  Do this according to the instructions provided and begin navigating the PASA web portal.
+
+PASA web provides some summary statistics and links to additional web-based utilities for navigating the results from your pasa run.
 
 For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
@@ -197,15 +197,15 @@ For more info, visit the [Tour of the PASA web portal](#A_tourWebPortal)
 
 
 <a name='A_sa'></a>
-### Step A: cleaning the transcript sequences [Optional, requires seqclean to be installed]
+### Step A: cleaning the transcript sequences [Optional]
 
 Have each of these files in the same 'working' directory.  Then, run the seqclean utility on you transcripts like so:
 
-      % seqclean  transcripts.fasta
+      % $PASAHOME/bin/seqclean  transcripts.fasta
 
 If you have a database of vector sequences (ie. [UniVec](http://www.ncbi.nlm.nih.gov/VecScreen/UniVec.html)), you can screen for vector as part of the cleaning process by running the following instead:
 
-      % seqclean  transcripts.fasta -v /path/to/your/vectors.fasta
+      % $PASAHOME/bin/seqclean  transcripts.fasta -v /path/to/your/vectors.fasta
 
 This will generate several output files including transcripts.fasta.cln and transcripts.fasta.clean
 Both of these can be used as inputs to PASA.  
@@ -221,7 +221,10 @@ The PASA pipeline requires separate configuration files for the alignment assemb
 
 The next steps explain the current contents of the sample_data directory. You do NOT need to redo these operations:
 
-- I've copied the $PASAHOME/pasa_conf/pasa.alignAssembly.Template.txt to alignAssembly.config and edited the pasa database name to 'sample_mydb_pasa'.
+- I've copied the $PASAHOME/pasa_conf/pasa.alignAssembly.Template.txt to alignAssembly.config and edited the pasa database name to '/tmp/sample_mydb_pasa'.
+
+>Note, if you set the database name to a fully qualified path (ie.  /path/to/my/database.sqlite), it will use SQLite for the relational database type.   If you simply specify a database name (ie. my_pasa_db), it will default to using MySQL.
+
 - My required input files exist as: genome_sample.fasta, all_transcripts.fasta, and since I have some full-length cDNAs, I'm including 'FL_accs.txt' to identify these as such.
 - I already ran seqclean to generate files: all_transcripts.fasta.clean and all_transcripts.fasta.cln
 
@@ -234,7 +237,7 @@ The following steps, you must execute in order to demonstrate the software. (The
 - Run the PASA alignment assembly pipeline like so:
 
 ```
-     %  $PASAHOME/scripts/Launch_PASA_pipeline.pl \
+     %  $PASAHOME/Launch_PASA_pipeline.pl \
            -c alignAssembly.config -C -R -g genome_sample.fasta \
            -t all_transcripts.fasta.clean -T -u all_transcripts.fasta \
            -f FL_accs.txt --ALIGNERS blat,gmap --CPU 2
@@ -286,7 +289,7 @@ Now that the original annotations are loaded, we can perform a comparison of the
 
 I've copied the $PASAHOME/pasa_conf/pasa.annotationCompare.Template.txt file to our working directory as 'annotCompare.config'. Then, I replaced the MYSQLDB=<__MYSQLDB__> line with MYSQLDB='sample_mydb_pasa' as before with the alignAssembly.config file.  Notice this config file contains numerous parameters that can be modified to tune the process to any genome of interest.  We'll leave these values untouched for now, relying on the defaults used by PASA, and we'll revisit parameterization later.  For most purposes, the defaults are well suited.  Run the annotation comparison like so:
 
-      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/Launch_PASA_pipeline.pl \
             -c annotCompare.config -A \
             -g genome_sample.fasta \
             -t all_transcripts.fasta.clean
@@ -309,7 +312,7 @@ The procedure for leveraging RNA-Seq in the PASA pipeline is very straightforwar
 
 In the case of *strand-specific RNA-Seq*, run PASA with the Trinity transcript assemblies as input, including the '--transcribed_is_aligned_orient' parameter, to indicate that the Trinity transcripts were directionally assembled:
 
-     % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
+     % $PASAHOME/Launch_PASA_pipeline.pl \
            -c alignAssembly.config \
            -C \
            -R -g genome_sample.fasta \
@@ -319,7 +322,7 @@ In the case of *strand-specific RNA-Seq*, run PASA with the Trinity transcript a
 
 The above will cluster and assemble alignments with minimal overlap.  If  your gene density is high and you expect transcripts from neighboring genes to often overlap in their UTR regions,  you can perform more stringent clustering of alignments like so:
 
-      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/Launch_PASA_pipeline.pl \
           -c alignAssembly.config \
           -C -R \
           -g genome_sample.fasta \
@@ -330,7 +333,7 @@ The above will cluster and assemble alignments with minimal overlap.  If  your g
 
 Also, as an alternative, If you have existing gene structure annotations that are reasonably accurate, you can cluster Trinity assemblies by locus (annotation-informed clustering) and further augment full-length transcript reconstruction from overlapping inchworm assemblies like so, with the alternative run command:
 
-      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/Launch_PASA_pipeline.pl \
           -c alignAssembly.config \
           -C -R \
           -g genome_sample.fasta \
@@ -345,7 +348,7 @@ Also, as an alternative, If you have existing gene structure annotations that ar
 
 In the case of non-strand-specific RNA-Seq, simply exclude the '--transcribed_is_aligned_orient' parameter and run like so:
 
-      % $PASAHOME/scripts/Launch_PASA_pipeline.pl \
+      % $PASAHOME/Launch_PASA_pipeline.pl \
           -c alignAssembly.config \
           -C -R \
           -g genome_sample.fasta \
@@ -383,7 +386,7 @@ After generating the inputs according to their separate procedures linked above,
 
 4.   After completing the PASA alignment assembly, generate the comprehensive transcriptome database via:
 ```
-       %  $PASA_HOME/PASA/scripts/build_comprehensive_transcriptome.dbi \
+       %  $PASA_HOME/scripts/build_comprehensive_transcriptome.dbi \
            -c alignAssembly.config \
            -t transcripts.fasta \
            --min_per_ID 95 \
