@@ -10,11 +10,12 @@ In addition to the PASA software obtained here, you will need the following:
 
 - Relational Database  (SQLite or MySQL)
  * [MySQL](http://www.mysql.com)
-   *  the more challenging option (go with SQLite for ease of use)
+   *  the more challenging option (go with SQLite for ease of use), but faster due to multithreading / concurrent access enabled.
    *  create a user/password with read-only access
    *  create a user/password with all privileges
+   *  a basic guide to [setting up mysql for pasa is provided](setting-up-pasa-mysql)
  * [SQLite](https://www.sqlite.org/index.html)
-
+   * slower, as doesnt allow concurrent database access / multithreading.
 - Perl Modules from [CPAN](http://www.cpan.org):
   * DBD::mysql
   * DBD::SQLite
