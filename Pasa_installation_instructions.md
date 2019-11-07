@@ -19,6 +19,7 @@ In addition to the PASA software obtained here, you will need the following:
 - Perl Modules from [CPAN](http://www.cpan.org):
   * DBD::mysql
   * DBD::SQLite
+  * DB_File
 
 - Bioinformatics Tools:
    * Tom Wu's [GMAP](http://research-pub.gene.com/gmap/src/gmap-gsnap-2017-11-15.tar.gz) cdna alignment utility.
