@@ -2,9 +2,15 @@
 
 ## Linux (easiest)
 
+>this Linux documentation is a work in progress...  It's fairly straightforward, and I'm currently providing the very basic steps involved.
 
+If you're using 'ubuntu' linux, an 'apt-get install mysql' will probably do the trick.
 
+For the perl module DBD::mysql, running 'cpanm install DBD::mysql' and perhaps 'cpanm install DBI' is needed.
 
+>basic info on installing perl modules can be found [here](https://www.cpan.org/modules/INSTALL.html).
+
+See the mysql configuration notes at bottom of page for remaining steps.
 
 ## MacOS (harder than it should be, but doable)
 
