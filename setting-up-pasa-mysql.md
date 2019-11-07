@@ -84,6 +84,6 @@ Creating users:
  create user 'pasa_access'@'localhost' identified by 'pasa_access';
     
 ```
-
+>Note, these users and passwords should match what is specified in the 'PASA_HOME/pasa_conf/conf.txt' configuration file.
 
    
