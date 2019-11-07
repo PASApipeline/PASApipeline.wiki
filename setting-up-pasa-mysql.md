@@ -54,5 +54,36 @@ Now check that it works:
 If the above doesn't error out, there's a good chance that it was set up correctly.
 
 
+# Mysql configuration
+
+What I like to do here is to create proxy 'pasa' reader and writer accounts that everyone can leverage for working with PASA.  
+
+Start mysql as root:
+```
+   mysql -uroot 
+```
+>If you need a root password, include the '-p' parameter. Sometimes, default mysql installations come w/o root passwords set (so be sure to set one soon, if you haven't, for your own protection).
+
+Creating users:
+
+```
+ 
+ # create a 'pasa_write' user destined for reading/writing/creating capabilities
+ 
+ create user 'pasa_write'@'localhost' identified by 'pasa_write_pwd';
+
+ # this below will allow user 'pasa_write' to create databases named with a _pasa suffix 
+ # (and so not just any database name)
+ 
+ grant all privileges on `%_pasa`.* to 'pasa_write'@'localhost';
+
+
+ # create a 'pasa_access' user that we'll use for read-only database access.
+ # this is useful for generating reports, pasa-web access, etc., where read-only is best.
+ 
+ create user 'pasa_access'@'localhost' identified by 'pasa_access';
+    
+```
+
 
    
