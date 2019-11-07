@@ -1,6 +1,7 @@
 <a name='A_sii'></a>
 ## Software Installation Instructions 
 
+>Note, if you can, more simply use our [PASA Pipeline Docker image](https://github.com/PASApipeline/PASApipeline/wiki/PASA_Docker) and save yourself the installation hassle.
 
 <a name='A_psc'></a>
 ### Prerequisite Software Components
