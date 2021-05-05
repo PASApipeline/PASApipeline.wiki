@@ -9,7 +9,12 @@ PASA is a tool well suited to the identification and classification of alternati
 - skipped or retained exons
 - alternate terminal exons
 
-The automated alternative splicing analysis is run as part of the alignment-assembly pipeline. 
+The automated alternative splicing analysis is run via the command:
+
+```
+Launch_PASA_pipeline.pl -c alignAssembly.config --ALT_SPLICE -g genome.fasta -t all.transcripts.fasta.clean --CPU 4
+```
+
 
 The results are available in the default output files, with examples below shown from the sample_data/ pipeline run:
 
