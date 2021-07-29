@@ -33,5 +33,54 @@ and just to give you a concrete example of how I do this in my own environment (
 
 and the provided sqlite.confs/alignAssembly.config is set up to use a SQLite database at /tmp/sample_mydb_pasa.sqlite
 
+### 29-Jul-2021 update
+
+If you are going to try out the `docker run` command as @brianjohnhaas suggests, do so this way
+
+1. Let's say you are in a directory called `/home/github_pasa`
+2. git clone https://github.com/PASApipeline/PASApipeline.git
+3. you will now see PASApipeline/ under /home/github_pasa/
+4. Before the `sudo docker run ....` do as follows
+```
+mkdir -p /home/work/temp
+cd /home/work/
+cp -r /home/github_pasa/PASApipeline/sample_data .
+gunzip /home/work/sample_data/genome_sample.fasta.gz
+```
+5. _**Please do note**_ that running the `sudo docker run ...` command will add new files/folders to the `sample_data` directory at `/home/work/`
+6. Run the `sudo docker run ...` command from `/home/work` where `<docker_image:tag>` could either be a `docker pull pasapipeline/pasapipeline` or a custom docker built using `Dockerfile` at the https://github.com/PASApipeline/PASApipeline/tree/master/Docker or https://github.com/PASApipeline/PASApipeline/tree/devel/Docker
+
+* if you want to run  PASA (align step) with SQLITE within docker then do this 
+```
+sudo docker run --rm -it \
+      -v $PWD/temp:/tmp \
+      $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
+       <docker_image:tag> \
+        bash -c '  \
+        cd /home/bhaas/GITHUB/pasapipeline/sample_data \
+              && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
+              -c mysql.confs/alignAssembly.config -C -R \
+              --ALIGNER gmap -g genome_sample.fasta -t all_transcripts.fasta.clean'
+```
+
+* if you want to run  PASA (align step) with `MySQL within docker` then do this 
+```
+sudo docker run --rm -it \
+      -v $PWD/temp:/tmp \
+      $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
+       <docker_image:tag> \
+        bash -c 'service mysql start && \ 
+        cd /home/bhaas/GITHUB/pasapipeline/sample_data \
+              && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
+              -c mysql.confs/alignAssembly.config -C -R \
+              --ALIGNER gmap -g genome_sample.fasta -t all_transcripts.fasta.clean'
+```
+* typically, you would need the same database for your downstream `annotation` step - hence if you are using `MySQL within docker`, you are better off using a workflow manager like `Nextflow - https://www.nextflow.io/`. You would need to do `mysqldump sample_mydb_pasa > sample_mydb_pasa.sql` after the `align` step and then `mysql sample_mydb_pasa < sample_mydb_pasa.sql`
+* if you are wondering where the name `sample_mydb_pasa` is coming from, it comes from the `DATABASE` field in `alignAssembly.config` https://github.com/PASApipeline/PASApipeline/blob/master/sample_data/mysql.confs/alignAssembly.config#L6
 
 
+### Important note on trying to run MySQL with Docker using `docker pull pasapipeline/pasapipeline` 
+
+As of 29-Jul-2021, it looks like `conf.txt` is missing in that Docker container. Hence, there will be error messages like `missing conf.txt at /usr/local/src/PASApipeline/pasa_conf/ expected by so and so...`
+
+[A PR has been submitted](https://github.com/PASApipeline/PASApipeline/pull/199) to the devel branch to address this. The `Dockerfile` at the devel branch also incorporates [GMAP Version 2021-07-23](http://research-pub.gene.com/gmap/)
