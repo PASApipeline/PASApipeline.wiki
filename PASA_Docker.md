@@ -81,4 +81,4 @@ sudo docker run --rm -it \
 ### Important note on trying to run MySQL with Docker using `docker pull pasapipeline/pasapipeline` 
 As of 29-Jul-2021, it looks like `conf.txt` is missing in that Docker container. Hence, there will be error messages like `missing conf.txt at /usr/local/src/PASApipeline/pasa_conf/ expected by so and so...`
 
-[A PR has been submitted](https://github.com/PASApipeline/PASApipeline/pull/199) to the devel branch to address this. The `Dockerfile` at the devel branch also incorporates [GMAP Version 2021-07-23](http://research-pub.gene.com/gmap/)
+To address this, please build your Docker image using the `Dockerfile` and `conf.txt` at the [devel branch](https://github.com/PASApipeline/PASApipeline/tree/devel/Docker). The `Dockerfile` at the devel branch also incorporates [GMAP Version 2021-07-23](http://research-pub.gene.com/gmap/)
