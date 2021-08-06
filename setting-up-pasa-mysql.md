@@ -69,6 +69,7 @@ Start mysql as root:
    mysql -uroot 
 ```
 >If you need a root password, include the '-p' parameter. Sometimes, default mysql installations come w/o root passwords set (so be sure to set one soon, if you haven't, for your own protection).
+>sometimes you need to run it as root like so:   'sudo mysql -uroot -p'
 
 Creating users:
 
