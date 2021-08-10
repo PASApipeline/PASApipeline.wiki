@@ -51,11 +51,10 @@ The following steps, you must execute in order to demonstrate the software. (The
      %  $PASAHOME/Launch_PASA_pipeline.pl \
            -c alignAssembly.config -C -R -g genome_sample.fasta \
            -t all_transcripts.fasta.clean -T -u all_transcripts.fasta \
-           -f FL_accs.txt --ALIGNERS blat,gmap --CPU 2
+           -f FL_accs.txt --ALIGNERS blat,gmap,minimap2 --CPU 2
 ```
 
->The '--ALIGNERS' can take values 'gmap', 'blat', or 'gmap,blat', in which case both aligners will be executed in parallel.  The CPU setting determines the number of threads to be used for each process. This is passed on to GMAP to indicate the thread count. In the case of BLAT, the transcript database is split into CPU number of partitions and each partition is searched separately and in parallel using BLAT.  Also, note that if 'gmap,blat' is specified, then you may have up to 2*CPU number of processes running simultaneously.
-
+>The '--ALIGNERS' can take values 'gmap', 'blat', 'minimap2', or some combination (ie. 'gmap,blat'), in which case both aligners will be executed in parallel.  The CPU setting determines the number of threads to be split among each process. This is passed on to GMAP to indicate the thread count. In the case of BLAT, the new pblat utility is used for parallel processing.  
 
 This executes the following operations, generating the corresponding output files:
 - aligns the all_transcripts.fasta file to genome_sample.fasta using the specified alignment tools.  Files generated include:
