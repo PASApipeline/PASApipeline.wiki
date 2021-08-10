@@ -33,7 +33,7 @@ and just to give you a concrete example of how I do this in my own environment (
 
 and the provided sqlite.confs/alignAssembly.config is set up to use a SQLite database at /tmp/sample_mydb_pasa.sqlite
 
-### 29-Jul-2021 update
+## Example with test data
 
 If you are going to try out the `docker run` command as @brianjohnhaas suggests, do so this way
 
@@ -49,6 +49,8 @@ gunzip /home/work/sample_data/genome_sample.fasta.gz
 ```
 5. _**Please do note**_ that running the `docker run ...` command will add new files/folders to the `sample_data` directory at `/home/work/`
 6. Run the `docker run ...` command from `/home/work` where `<docker_image:tag>` could either be a `docker pull pasapipeline/pasapipeline:latest` or a custom docker built using `Dockerfile` at the [https://github.com/PASApipeline/PASApipeline/tree/master/Docker](https://github.com/PASApipeline/PASApipeline/tree/master/Docker)
+
+## PASA/Docker Execution Modes (SQLite or MySQL)
 
 ### Docker using SQLite
 
