@@ -40,15 +40,15 @@ If you are going to try out the `docker run` command as @brianjohnhaas suggests,
 1. Let's say you are in a directory called `/home/github_pasa`
 2. git clone https://github.com/PASApipeline/PASApipeline.git
 3. you will now see PASApipeline/ under /home/github_pasa/
-4. Before the `sudo docker run ....` do as follows
+4. Before the `docker run ....` do as follows
 ```
 mkdir -p /home/work/temp
 cd /home/work/
 cp -r /home/github_pasa/PASApipeline/sample_data .
 gunzip /home/work/sample_data/genome_sample.fasta.gz
 ```
-5. _**Please do note**_ that running the `sudo docker run ...` command will add new files/folders to the `sample_data` directory at `/home/work/`
-6. Run the `sudo docker run ...` command from `/home/work` where `<docker_image:tag>` could either be a `docker pull pasapipeline/pasapipeline` or a custom docker built using `Dockerfile` at the https://github.com/PASApipeline/PASApipeline/tree/master/Docker or https://github.com/PASApipeline/PASApipeline/tree/devel/Docker
+5. _**Please do note**_ that running the `docker run ...` command will add new files/folders to the `sample_data` directory at `/home/work/`
+6. Run the `docker run ...` command from `/home/work` where `<docker_image:tag>` could either be a `docker pull pasapipeline/pasapipeline:latest` or a custom docker built using `Dockerfile` at the [https://github.com/PASApipeline/PASApipeline/tree/master/Docker](https://github.com/PASApipeline/PASApipeline/tree/master/Docker)
 
 ### Docker using SQLite
 
