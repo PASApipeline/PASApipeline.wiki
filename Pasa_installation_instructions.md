@@ -63,4 +63,6 @@ If you're using MySQL, set the values for your MySQL database settings.  You onl
       MYSQL_RW_USER=(mysql all privileges username)
       MYSQL_RW_PASSWORD=(mysql all privileges password)
 
+>If you require a user-specific or runtime-specific conf.txt file, create one and set the path to it in env var PASACONF.
+
 If you're using SQLite, then the MySQL settings above are not essential.
