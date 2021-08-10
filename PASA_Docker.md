@@ -22,7 +22,7 @@ Given a target genome, transcripts, and PASA run-configuration file, you can run
 
 and just to give you a concrete example of how I do this in my own environment (with paths specified according to my project structure), my own docker command for running PASA on the provided sample data is:
 
-    %   sudo docker run --rm -it \
+    %   docker run --rm -it \
           -v /tmp:/tmp \
           -v /home/bhaas/GITHUB/pasapipeline/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
            pasapipeline/pasapipeline:latest \
@@ -50,12 +50,14 @@ gunzip /home/work/sample_data/genome_sample.fasta.gz
 5. _**Please do note**_ that running the `sudo docker run ...` command will add new files/folders to the `sample_data` directory at `/home/work/`
 6. Run the `sudo docker run ...` command from `/home/work` where `<docker_image:tag>` could either be a `docker pull pasapipeline/pasapipeline` or a custom docker built using `Dockerfile` at the https://github.com/PASApipeline/PASApipeline/tree/master/Docker or https://github.com/PASApipeline/PASApipeline/tree/devel/Docker
 
+### Docker using SQLite
+
 * if you want to run  PASA (align step) with `SQLITE` then do this 
 ```
-sudo docker run --rm -it \
+docker run --rm -it \
       -v $PWD/temp:/tmp \
-      $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
-       <docker_image:tag> \
+      -v $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
+       pasapipeline/pasapipeline:latest \
         bash -c '  \
         cd /home/bhaas/GITHUB/pasapipeline/sample_data \
               && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
@@ -63,22 +65,43 @@ sudo docker run --rm -it \
               --ALIGNER gmap -g genome_sample.fasta -t all_transcripts.fasta.clean'
 ```
 
-* if you want to run  PASA (align step) with `MySQL within docker` then do this 
+### MySQL internally within Docker
+
+
+* if you want to run  PASA (align step) with `MySQL internally within docker` then do this 
 ```
-sudo docker run --rm -it \
+docker run --rm -it \
       -v $PWD/temp:/tmp \
-      $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
-       <docker_image:tag> \
+      -v $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
+       pasapipeline/pasapipeline:latest \
         bash -c 'service mysql start && \ 
         cd /home/bhaas/GITHUB/pasapipeline/sample_data \
               && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
               -c mysql.confs/alignAssembly.config -C -R \
               --ALIGNER gmap -g genome_sample.fasta -t all_transcripts.fasta.clean'
 ```
-* typically, you would need the same database for your downstream `annotation` step - hence if you are using `MySQL within docker`, you are better off using a workflow manager like `Nextflow - https://www.nextflow.io/`. You would need to do `mysqldump sample_mydb_pasa > sample_mydb_pasa.sql` after the `align` step and then `mysql sample_mydb_pasa < sample_mydb_pasa.sql`
-* if you are wondering where the name `sample_mydb_pasa` is coming from, it comes from the `DATABASE` field in `alignAssembly.config` https://github.com/PASApipeline/PASApipeline/blob/master/sample_data/mysql.confs/alignAssembly.config#L6
+>Typically, you would need the same database for your downstream `annotation` step - hence if you are using `MySQL within docker`, you are better off using a workflow manager like `Nextflow - https://www.nextflow.io/`. You would need to do `mysqldump sample_mydb_pasa > sample_mydb_pasa.sql` after the `align` step and then `mysql sample_mydb_pasa < sample_mydb_pasa.sql`. Alternatively, use a local installation of mysql and connect to it from within the docker container (see below).
+>If you are wondering where the name `sample_mydb_pasa` is coming from, it comes from the `DATABASE` field in `alignAssembly.config` https://github.com/PASApipeline/PASApipeline/blob/master/sample_data/mysql.confs/alignAssembly.config#L6
 
-### Important note on trying to run MySQL with Docker using `docker pull pasapipeline/pasapipeline` 
-As of 29-Jul-2021, it looks like `conf.txt` is missing in that Docker container. Hence, there will be error messages like `missing conf.txt at /usr/local/src/PASApipeline/pasa_conf/ expected by so and so...`
+### Local MySQL outside Docker Container 
 
-To address this, please build your Docker image using the `Dockerfile` and `conf.txt` at the [devel branch](https://github.com/PASApipeline/PASApipeline/tree/devel/Docker). The `Dockerfile` at the devel branch also incorporates [GMAP Version 2021-07-23](http://research-pub.gene.com/gmap/)
+* If you have mysql running on your server and want to connect to it from the docker image, one way to do it is like so:
+
+```{r}
+
+docker run --rm -it \
+      -v $PWD/temp:/tmp \
+      -v /var/run/mysqld/mysqld.sock:/var/run/mysqld/mysqld.sock \
+      -v $PWD/sample_data:/home/bhaas/GITHUB/pasapipeline/sample_data  \
+       pasapipeline/pasapipeline:latest \
+        bash -c 'cd /home/bhaas/GITHUB/pasapipeline/sample_data \
+              && /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl \
+              -c mysql.confs/alignAssembly.config -C -R \
+              --ALIGNER gmap -g genome_sample.fasta -t all_transcripts.fasta.clean'
+
+```
+
+>If you require a custom pasa_conf/conf.txt to connect to an external mysql server, you can set the path to this custom conf.txt file to env var PASACONF and PASA will use it instead of the default (which assumes localhost).
+
+
+
