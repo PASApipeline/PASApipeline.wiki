@@ -24,7 +24,7 @@ After generating the inputs according to their separate procedures linked above,
 ```
      $PASA_HOME/misc_utilities/accession_extractor.pl < Trinity.fasta > tdn.accs
 ```
-3.   Run PASA using RNA-Seq related options as described in the section above, but include the parameter setting '--TDN tdn.accs'.  To (optionally) include Cufflinks-generated transcript structures, further include the parameter setting '--cufflinks_gtf cufflinks.gtf'.  Note, Cufflinks may not be appropriate for gene-dense targets, such as in fungi; Cufflinks excels when applied to vertebrate genomes, so best to include when applying to mouse or human.
+3.   [Run PASA alignment assembly](https://github.com/PASApipeline/PASApipeline/wiki/PASA_alignment_assembly) and be sure to include the parameter setting '--TDN tdn.accs'.  To (optionally) include Cufflinks-generated transcript structures, further include the parameter setting '--cufflinks_gtf cufflinks.gtf'.  Note, Cufflinks may not be appropriate for gene-dense targets, such as in fungi; Cufflinks excels when applied to vertebrate genomes, so best to include when applying to mouse or human.
 
 4.   After completing the PASA alignment assembly, generate the comprehensive transcriptome database via:
 ```
