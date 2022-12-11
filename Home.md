@@ -20,7 +20,7 @@ PASA, acronym for Program to Assemble Spliced Alignments (and pronounced 'pass-u
 
 [PASA](https://www.ncbi.nlm.nih.gov/pubmed/14500829) was originally developed at [The Institute for Genomic Research](https://web.archive.org/web/20020124114416/http://www.tigr.org) in the early 2000's as an effort to automatically [improve gene structures in Arabidopsis thaliana](http://www.plantphysiol.org/content/132/2/461.short). Since then, it has been applied to numerous Eukaryotic genome annotation projects including Rice, Aspergillus species, Plasmodium falciparum, Schistosoma mansoni, Aedes aegypti, mouse, human, among others. 
 
-<img src="images/tigr.gif" />
+<img src="https://raw.githubusercontent.com/wiki/PASApipeline/PASApipeline/images/tigr.gif" />
 
 Functions of PASA include:
 
