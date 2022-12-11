@@ -1,6 +1,6 @@
 # Gene Structure Annotation and Analysis Using PASA 
 
-<img src="images/PASA_logo.jpg](https://raw.githubusercontent.com/wiki/PASApipeline/PASApipeline/images/PASA_logo.jpg" />
+<img src="https://raw.githubusercontent.com/wiki/PASApipeline/PASApipeline/images/PASA_logo.jpg" />
 
 PASA, acronym for Program to Assemble Spliced Alignments (and pronounced 'pass-uh'), is a eukaryotic genome annotation tool that exploits spliced alignments of expressed transcript sequences to automatically model gene structures, and to maintain gene structure annotation consistent with the most recently available experimental sequence data.  PASA also identifies and classifies all splicing variations supported by the transcript alignments.  
 
