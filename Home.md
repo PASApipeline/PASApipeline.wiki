@@ -6,6 +6,9 @@ PASA, acronym for Program to Assemble Spliced Alignments (and pronounced 'pass-u
 
 >Now available: A hybrid approach to transcript reconstruction using genome-guided and de novo RNA-Seq assemblies to generate a <a href="PASA_comprehensive_db">comprehensive transcript database</a>.
 
+>Using short (eg. Illumina) and/or long (eg. PacBio or Nanopore) reads? First assemble using genome-guided (eg. [StringTie](https://ccb.jhu.edu/software/stringtie/), [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) ) or genome-free de novo ([Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki), [Rattle](https://github.com/comprna/RATTLE) ), and then use these transcriptome assemblies as input to PASA.
+
+
 ## Table of Contents
 
 - [Introduction](#A_intro)
