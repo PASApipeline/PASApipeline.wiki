@@ -108,6 +108,10 @@ docker run --rm -it \
 
 # Running PASA via Singularity
 
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/singularity_logo.png" width=200 >
+
+
 A Singularity image for PASA is available at [https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/PASApipeline/](https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/PASApipeline/).
 
 Running the singularity image is much like running the docker image above. Software locations within the image are identical, as the singularity image is built directly from the docker one.  
