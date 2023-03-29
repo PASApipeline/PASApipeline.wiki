@@ -1,6 +1,7 @@
 * [PASA Pipeline Wiki Home](Home)
 * [Software Installation Instructions](Pasa_installation_instructions)
     * [Running PASA via Docker](PASA_Docker)
+    * [Running PASA via Singularity](https://github.com/PASApipeline/PASApipeline/wiki/PASA_Docker#running-pasa-via-singularity)
 * [Running the Alignment Assembly Pipeline](PASA_alignment_assembly)
 * [Leveraging RNA-Seq by the PASA Pipeline](PASA_RNAseq)
 * [Build a comprehensive transcriptome database, integrating genome-guided and genome-free transcript reconstructions](PASA_comprehensive_db)
