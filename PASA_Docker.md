@@ -106,4 +106,16 @@ docker run --rm -it \
 >If you require a custom pasa_conf/conf.txt to connect to an external mysql server, you can set the path to this custom conf.txt file to env var PASACONF and PASA will use it instead of the default (which assumes localhost).
 
 
+# Running PASA via Singularity
 
+A Singularity image for PASA is available at [https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/PASApipeline/](https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/PASApipeline/).
+
+Running the singularity image is much like running the docker image above. Software locations within the image are identical, as the singularity image is built directly from the docker one.  
+
+The syntax for executing PASA via the singularity image is like so:
+
+```
+
+singularity exec -B $PWD pasapipeline.simg  /usr/local/src/PASApipeline/Launch_PASA_pipeline.pl  ...remaining options as above ...
+
+```
