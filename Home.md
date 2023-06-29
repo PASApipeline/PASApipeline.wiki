@@ -60,6 +60,8 @@ PASA is composed of a pipeline of utilities that perform the following ordered s
   * In the absence of any preexisting gene annotations, novel genes and alternative splicing isoforms of novel genes can be modeled.
   * At any time, regardless of any existing annotations, users can obtain candidate gene structures based on the longest open reading frame (ORF) found within each PASA alignment assembly.  The output includes a fasta file for the proteins and a GFF3 file describing the gene structures.  This is useful when applied to a previously uncharacterized genome sequence, allowing one to rapidly obtaining a set of candidate gene structures for training various ab-intio gene prediction programs.  In the case of RNA-Seq, PASA can generate a full transcriptome-based genome annotation, identifying likely coding and non-coding transcripts.
 
+>Managing Expectations: PASA was incredibly useful to us back in the early days of genomics (circa early 2000's), represents one of the early open source bioinformatics projects, and continues to be useful to many today.  But - almost all of the code was written over 20 years ago using methods that were reasonably well suited to computer architectures available at that time. There's currently no structured active development on PASA, but that could change over time. 
+
 
 <a name='A_annotPipe'></a>
 ### PASA in the Context of a Complete Eukaryotic Annotation Pipeline ###
