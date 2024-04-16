@@ -1,3 +1,6 @@
+
+>As of yr. 2024 (more than 20 years since its development), PASA is no longer being maintained or supported, but continue to use it if you find it useful.
+
 # Gene Structure Annotation and Analysis Using PASA 
 
 <img src="https://raw.githubusercontent.com/wiki/PASApipeline/PASApipeline/images/PASA_logo.jpg" />
