@@ -21,7 +21,7 @@ If you have a database of vector sequences (ie. [UniVec](http://www.ncbi.nlm.nih
 This will generate several output files including transcripts.fasta.cln and transcripts.fasta.clean
 Both of these can be used as inputs to PASA.  
 
-Note that if you are running seqclean in Nextflow, you will need to set the USER environment variable, see - https://github.com/PASApipeline/PASApipeline/issues/155#issuecomment-856377857
+Note that if you are running seqclean in Nextflow, you will need to set the USER environment variable, see [comment](https://github.com/PASApipeline/PASApipeline/issues/155#issuecomment-856377857)
 
 <A name='A_wtce'></a>
 ### Step B: Walking Thru A Complete Example Using the Provided Sample Data 
