@@ -4,6 +4,8 @@
 
 PASA, acronym for Program to Assemble Spliced Alignments (and pronounced 'pass-uh'), is a eukaryotic genome annotation tool that exploits spliced alignments of expressed transcript sequences to automatically model gene structures, and to maintain gene structure annotation consistent with the most recently available experimental sequence data.  PASA also identifies and classifies all splicing variations supported by the transcript alignments.  
 
+>**New: [PASA-XG](https://github.com/PASApipeline/PASA-XG)**, a rebuild of PASA for long reads and for transcript evidence of every generation (ESTs and cDNAs, Trinity/StringTie assemblies, PacBio and ONT). minimap2 aligns, [LRAA](https://github.com/MethodsDev/LongReadAlignmentAssembler) assembles and quantifies isoforms, [TransDecoder](https://pypi.org/project/pytransdecoder/) finds the coding regions, and PASA's annotation comparison and update logic runs on the result. It takes reads or alignments directly, with no MySQL or SQLite database. PASA-XG is new and still in active development; the Perl PASA pipeline documented here remains supported.
+
 >Now available: A hybrid approach to transcript reconstruction using genome-guided and de novo RNA-Seq assemblies to generate a <a href="PASA_comprehensive_db">comprehensive transcript database</a>.
 
 >Using short (eg. Illumina) and/or long (eg. PacBio or Nanopore) reads? First assemble using genome-guided (eg. [StringTie](https://ccb.jhu.edu/software/stringtie/), [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) ) or genome-free de novo ([Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki), [Rattle](https://github.com/comprna/RATTLE) ), and then use these transcriptome assemblies as input to PASA.

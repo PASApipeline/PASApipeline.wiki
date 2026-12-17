@@ -1,4 +1,5 @@
 * [PASA Pipeline Wiki Home](Home)
+* [PASA-XG: PASA for long reads (new)](https://github.com/PASApipeline/PASA-XG)
 * [Software Installation Instructions](Pasa_installation_instructions)
     * [Running PASA via Docker](PASA_Docker)
     * [Running PASA via Singularity](https://github.com/PASApipeline/PASApipeline/wiki/PASA_Docker#running-pasa-via-singularity)
